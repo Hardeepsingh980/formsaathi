@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FormSaathi Kiosk
+Comment=Open the FormSaathi kiosk full-screen
+Exec=/home/home/formsaathi-kiosk/start-kiosk.sh
+Icon=google-chrome
+X-GNOME-Autostart-enabled=true

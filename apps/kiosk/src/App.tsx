@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { fallbackKioskConfig, fetchKioskConfig, fetchTemplates, type KioskConfig } from './api.ts';
 import { DevPanel } from './components/DevPanel.tsx';
 import { KioskStage } from './components/KioskStage.tsx';
+import { RealScanPrompt } from './components/RealScanPrompt.tsx';
 import { PdfPreviewModal, SimScannerModal } from './components/SimModals.tsx';
 import type { FormTemplate } from './form/types.ts';
 import { previewSnapshot } from './preview.ts';
@@ -14,6 +15,10 @@ import { useVisit } from './visit/useVisit.ts';
 
 // ?preview=service|scan|details|digits|confirm|print shows a screen with sample data (no mic, no key).
 const previewName = new URLSearchParams(location.search).get('preview');
+// ?hardware=real|sim overrides the admin setting for this screen only, so a kiosk PC with a
+// scanner and printer can share a server with demo screens that simulate them.
+const hardwareParam = new URLSearchParams(location.search).get('hardware');
+const hardwareOverride = hardwareParam === 'real' || hardwareParam === 'sim' ? hardwareParam : null;
 
 export function App() {
   const [kiosk, setKiosk] = useState<KioskConfig>(fallbackKioskConfig);
@@ -25,7 +30,7 @@ export function App() {
       .then(([config, list]) => {
         setKiosk(config);
         setTemplates(list);
-        visit.configure(list, config.hardwareMode);
+        visit.configure(list, hardwareOverride ?? config.hardwareMode);
       })
       .catch((err: unknown) => console.warn('[kiosk] could not load config/templates:', err));
   }, []);
@@ -36,6 +41,7 @@ export function App() {
   const shown = preview ?? snap;
   const detected = shown.captions.detectedLang as LanguageCode | undefined;
   const lang: LanguageCode = detected && detected in LANGUAGES ? detected : kiosk.defaultLanguage;
+  const hardwareMode = hardwareOverride ?? kiosk.hardwareMode;
 
   return (
     <KioskStage>
@@ -53,7 +59,8 @@ export function App() {
           <span className="toast__sub">Staff has been asked to come and help you.</span>
         </div>
       )}
-      {kiosk.hardwareMode === 'sim' && (
+      {hardwareMode === 'real' && <RealScanPrompt lang={lang} />}
+      {hardwareMode === 'sim' && (
         <>
           <SimScannerModal />
           <PdfPreviewModal onOpenChange={onPdfOpen} />

@@ -2798,3 +2798,66 @@ button:focus-visible {
 .tour-bar__exit {
   color: #ffb26b;
 }
+
+/* Real scanner: place the card, close the lid, tap "Scan now". Sits above the voice bar. */
+.scan-prompt {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 190px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 36px 40px;
+  border-radius: 36px;
+  background: var(--card, #ffffff);
+  border: 2px solid var(--primary);
+  box-shadow: 0 24px 60px rgba(47, 91, 255, 0.18);
+  animation: rise 0.4s ease-out both;
+}
+
+.scan-prompt__text {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.scan-prompt__text--busy {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.scan-prompt__go {
+  width: 100%;
+  height: 130px;
+  font-size: 40px;
+}
+
+.scan-prompt__spinner {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 6px solid rgba(47, 91, 255, 0.2);
+  border-top-color: var(--primary);
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-prompt {
+    animation: none;
+  }
+  .scan-prompt__spinner {
+    animation-duration: 3s;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

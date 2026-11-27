@@ -14,6 +14,13 @@ const STRINGS = {
   noisy: { pa: 'ਇੱਥੇ ਥੋੜ੍ਹਾ ਰੌਲ਼ਾ ਹੈ', hi: 'यहाँ थोड़ा शोर है', en: "It's a bit noisy here" },
   wearHeadset: { pa: 'ਹੈੱਡਫ਼ੋਨ ਪਾ ਲਓ', hi: 'हेडफ़ोन पहन लीजिए', en: 'Please wear the headset' },
   slowDigits: { pa: 'ਇੱਕ-ਇੱਕ ਅੰਕ ਹੌਲੀ ਬੋਲੋ', hi: 'एक-एक अंक धीरे बोलिए', en: 'Say one digit at a time' },
+  placeCard: {
+    pa: 'ਕਾਰਡ ਸਕੈਨਰ ਦੇ ਸ਼ੀਸ਼ੇ ਉੱਤੇ ਉਲਟਾ ਰੱਖੋ ਅਤੇ ਢੱਕਣ ਬੰਦ ਕਰੋ',
+    hi: 'कार्ड को स्कैनर के शीशे पर उल्टा रखें और ढक्कन बंद करें',
+    en: 'Place your card face down on the scanner glass and close the lid',
+  },
+  scanNow: { pa: 'ਸਕੈਨ ਕਰੋ', hi: 'स्कैन करें', en: 'Scan now' },
+  scanningNow: { pa: 'ਸਕੈਨ ਹੋ ਰਿਹਾ ਹੈ… ਢੱਕਣ ਬੰਦ ਰੱਖੋ', hi: 'स्कैन हो रहा है… ढक्कन बंद रखें', en: 'Scanning… keep the lid closed' },
   staffComing: { pa: 'ਸਟਾਫ਼ ਆ ਰਿਹਾ ਹੈ', hi: 'स्टाफ़ आ रहा है', en: 'Staff is on the way' },
 } as const;
 
