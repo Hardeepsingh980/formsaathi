@@ -139,6 +139,27 @@ gcloud run deploy formsaathi --source . --region asia-south1 --allow-unauthentic
 
 The Cloud Run service account needs the **Secret Manager Secret Accessor** role on that secret. Cloud Run gives an HTTPS URL, which the microphone needs. Admin changes (settings, new forms) are kept only until the container restarts; templates in the repo come back on each deploy.
 
+## Kiosk PC with a real scanner and printer (Ubuntu)
+
+The kiosk PC only runs Chrome and a small helper; the server stays on Cloud Run (or any Docker host).
+Tested on Lubuntu 24.04 with a Canon G3010 (WSD scanner, IPP printer) on the same Wi-Fi.
+
+1. Set the printer up in Ubuntu first (Settings → Printers), and check `scanimage -L` lists the scanner.
+2. Copy `kiosk-pc/` to `~/formsaathi-kiosk/` on the kiosk PC, then:
+   ```bash
+   cd ~/formsaathi-kiosk && chmod +x start-kiosk.sh hardware-helper.py
+   mkdir -p ~/.config/systemd/user ~/.config/autostart
+   cp formsaathi-hardware.service ~/.config/systemd/user/ && systemctl --user enable --now formsaathi-hardware
+   cp formsaathi-kiosk.desktop ~/.config/autostart/
+   pkill -x chrome; python3 grant-media.py   # allow mic, camera and the helper without prompts
+   ```
+3. Set the printer queue in `formsaathi-hardware.service` (`FORMSAATHI_PRINTER`, see `lpstat -p`). Turn on auto-login for the kiosk user.
+
+Chrome opens `/?hardware=real` full-screen at login. `?hardware=real|sim` overrides the admin setting for that screen only,
+so the public demo link stays simulated. The visitor places the card and taps **Scan now** (a flatbed can't sense the card).
+The helper listens on `127.0.0.1:7400` only, crops the scan to the card in memory and prints with `lp`; it stores nothing.
+Check it with `curl http://127.0.0.1:7400/status` and `journalctl --user -u formsaathi-hardware`.
+
 ## Layout
 
 ```
