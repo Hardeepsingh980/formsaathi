@@ -4,7 +4,7 @@ A voice kiosk that helps people fill official forms by speaking in their own lan
 
 **Status:** working prototype for two forms: **UIDAI Form 1 (Aadhaar Enrolment and Update)** and the **Certificate for Aadhaar Enrolment / Update**. The kiosk picks the right form (for an address change it asks whether they have a document for the new address), scans their Aadhaar card, asks only the questions that apply, reads everything back, prints the filled form on the official layout, explains the paper steps, and wipes itself. The admin app sets up new forms from a blank PDF with Gemini. See `CLAUDE.md` for the full product brief.
 
-**Live demo:** LIVE_URL (kiosk) · LIVE_URL/admin (admin)
+**Live demo:** https://formsaathi-945707801757.asia-south1.run.app (kiosk, use Chrome and allow the microphone) · https://formsaathi-945707801757.asia-south1.run.app/admin (admin)
 
 ## Quick start (Docker)
 
