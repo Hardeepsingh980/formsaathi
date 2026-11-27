@@ -175,6 +175,7 @@ async function connect(withHandle) {
 }
 
 async function say(text) {
+  lastVisitorAt = Date.now();
   log(`VISITOR: ${text}`);
   engine.noteVisitorSpoke();
   heard = '';
@@ -212,6 +213,8 @@ let corrected = false;
 let lastAsked = null;
 let sameAskCount = 0;
 let resumed = false;
+let lastVisitorAt = Date.now();
+let nudgedAt = 0;
 
 function event(text) {
   const language = engine.state.visitorLanguage;
@@ -325,6 +328,13 @@ while (Date.now() < deadline) {
 
   const answer = answerFor();
   if (!answer) {
+    // Same as the kiosk's silence timer: after 20 s with nobody talking, ask if they are still there.
+    const quietSince = Math.max(lastKioskAt, lastVisitorAt, nudgedAt);
+    if (Date.now() - quietSince > 20_000) {
+      nudgedAt = Date.now();
+      log('  [silence 20 s] kiosk asks if the visitor is still there');
+      event('[Kiosk event] The visitor has been silent for 20 seconds. Gently ask if they are still there.');
+    }
     await idle(1500);
     continue;
   }
