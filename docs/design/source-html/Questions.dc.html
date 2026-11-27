@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Questions with a live filling form</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5BFF}a:hover{color:#1E3FB8}
+@keyframes wave{0%,100%{transform:scaleY(0.3)}50%{transform:scaleY(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(76,125,255,0)}50%{box-shadow:0 0 0 16px rgba(76,125,255,0.18)}}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes type{from{width:0}to{width:15ch}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F6F8; color: #0F1726; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 52px 64px 20px">
+    <div style="display: flex; align-items: center; gap: 24px">
+      <div style="width: 88px; height: 88px; border-radius: 28px; background: #2F5BFF; display: flex; align-items: center; justify-content: center">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 7v10"></path><path d="M20 10v4"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 38px; font-weight: 800">Aadhaar certificate</span>
+        <span style="font-size: 26px; font-weight: 500; color: #5B6476">Update request · Resident</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span style="height: 96px; padding: 0 30px; border-radius: 48px; background: #EEF2F8; border: 2px solid #CDD5E1; display: flex; align-items: center; font: 700 32px 'Noto Sans Devanagari', sans-serif">हिन्दी</span>
+      <button type="button" style="height: 96px; padding: 0 32px; border-radius: 48px; border: 3px solid #FF9F43; background: transparent; color: #C2410C; font: 700 30px 'Plus Jakarta Sans', sans-serif">Call staff</button>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 28px 48px 8px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Service</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Scan</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #2F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; animation: glow 2.4s ease-in-out infinite">3</div><div style="flex: 1; height: 6px; background: #E3E7EE"></div></div><span style="font-size: 26px; font-weight: 800">Details</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #E3E7EE"></div><div style="width: 68px; height: 68px; border-radius: 34px; border: 3px solid #CDD5E1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #6B7385">4</div><div style="flex: 1; height: 6px; background: #E3E7EE"></div></div><span style="font-size: 26px; font-weight: 600; color: #5B6476">Confirm</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #E3E7EE"></div><div style="width: 68px; height: 68px; border-radius: 34px; border: 3px solid #CDD5E1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #6B7385">5</div><div style="flex: 1; height: 6px"></div></div><span style="font-size: 26px; font-weight: 600; color: #5B6476">Print</span></div>
+  </div>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 32px 64px 0; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 28px 36px; border-radius: 40px 40px 40px 12px; background: #EEF2F8; margin-right: 140px; animation: rise 0.6s ease-out both">
+      <span style="font-size: 44px; font-weight: 600; line-height: 1.35; font-family: 'Noto Sans Devanagari', sans-serif">घर के पास कोई जानी-पहचानी जगह है?</span>
+      <span style="font-size: 26px; color: #5B6476">Any landmark near your home?</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 36px; border-radius: 40px 40px 12px 40px; background: #2F5BFF; color: #FFFFFF; margin-left: 120px; animation: rise 0.6s ease-out both; animation-delay: 0.3s">
+      <span style="font-size: 42px; font-weight: 600; line-height: 1.35; font-family: 'Noto Sans Devanagari', sans-serif">गुरुद्वारा साहिब के पास</span>
+      <div style="display: flex; align-items: center; gap: 5px; height: 50px" aria-hidden="true">
+        <div style="width: 7px; height: 46px; border-radius: 4px; background: #FFFFFF; animation: wave 1s ease-in-out infinite; animation-delay: -0.2s"></div>
+        <div style="width: 7px; height: 46px; border-radius: 4px; background: #FFFFFF; animation: wave 1s ease-in-out infinite; animation-delay: -0.5s"></div>
+        <div style="width: 7px; height: 46px; border-radius: 4px; background: #FFFFFF; animation: wave 1s ease-in-out infinite; animation-delay: -0.8s"></div>
+        <div style="width: 7px; height: 46px; border-radius: 4px; background: #FFFFFF; animation: wave 1s ease-in-out infinite; animation-delay: -0.3s"></div>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; padding: 28px 32px 30px; border-radius: 36px; background: #FFFFFF; border: 2px solid #E3E7EE; color: #1A1F2B; box-shadow: 0 40px 90px rgba(15,23,38,0.12); animation: rise 0.7s ease-out both; animation-delay: 0.5s" aria-label="Your form, filling live">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px 16px; border-bottom: 3px solid #3A3F4B">
+        <span style="font-size: 26px; font-weight: 800; letter-spacing: 0.04em">RESIDENT'S DETAILS</span>
+        <span style="padding: 6px 16px; border-radius: 16px; background: #E4EBFF; color: #2448C9; font-size: 22px; font-weight: 800">9 of 13</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px">
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Aadhaar Number</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">•••• •••• 4821</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Full Name</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">KAMLA DEVI</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">C/o</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">RAM PRASAD</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">House No./ Bldg./ Apt</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">42</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Street/ Road/ Lane</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">GALI NO. 3</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 800; color: #2448C9">Landmark</span><span style="flex: 1; height: 46px; border: 3px solid #2F5BFF; border-radius: 4px; background: #EEF2FF; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0; box-shadow: 0 0 0 6px rgba(47,91,255,0.15)"><span style="display: inline-block; overflow: hidden; white-space: nowrap; width: 22ch; animation: type 2.4s steps(22) infinite alternate">NEAR GURUDWARA SAHIB</span><span style="width: 3px; height: 30px; background: #2F5BFF; animation: caret 0.9s infinite"></span></span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Area/ Locality/ Sector</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">MODEL TOWN</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Village/ Town/ City</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0">LUDHIANA</span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Post Office</span><span style="flex: 1; height: 46px; border: 2px dashed #9AA2B5; border-radius: 4px"></span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">District</span><span style="flex: 1; height: 46px; border: 2px dashed #9AA2B5; border-radius: 4px"></span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">State</span><span style="flex: 1; height: 46px; border: 2px dashed #9AA2B5; border-radius: 4px"></span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">PIN Code</span><span style="flex: 1; height: 46px; border: 2px dashed #9AA2B5; border-radius: 4px"></span></div>
+        <div style="display: flex; align-items: center; gap: 18px"><span style="width: 280px; font-size: 23px; font-weight: 700; color: #4A5163">Date of Birth</span><span style="flex: 1; height: 46px; border: 2px solid #3A3F4B; border-radius: 4px; display: flex; align-items: center; padding: 0 14px; font: 600 25px 'IBM Plex Mono', monospace; color: #1F3FB0; letter-spacing: 0.1em">12 03 1959</span></div>
+      </div>
+      <span style="margin-top: 14px; font-size: 21px; font-weight: 600; color: #5A6275">Filled in BLOCK LETTERS, as the form requires</span>
+    </section>
+    <a href="Noise.dc.html" style="align-self: flex-end; font-size: 24px; font-weight: 700; text-decoration: none">Preview: noisy room →</a>
+  </main>
+
+  <footer style="margin: 20px 48px 48px; padding: 26px 40px; border-radius: 44px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); display: flex; align-items: center; gap: 30px">
+    <div style="width: 84px; height: 84px; border-radius: 26px; flex-shrink: 0; background: #2F5BFF; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Microphone listening"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v4"></path></svg></div>
+    <div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+      <span style="font-size: 32px; font-weight: 700">Listening…</span>
+      <span style="font-size: 25px; color: #5B6476">Say “pata nahi” to skip an optional field</span>
+    </div>
+    <a href="Confirm.dc.html" style="height: 96px; padding: 0 36px; border-radius: 48px; background: #0F1726; color: #FFFFFF; display: flex; align-items: center; text-decoration: none; font: 800 30px 'Plus Jakarta Sans', sans-serif">Next</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

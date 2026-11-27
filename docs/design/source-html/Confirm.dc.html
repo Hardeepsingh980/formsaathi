@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Read back and confirm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5BFF}a:hover{color:#1E3FB8}
+@keyframes wave{0%,100%{transform:scaleY(0.3)}50%{transform:scaleY(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(76,125,255,0)}50%{box-shadow:0 0 0 16px rgba(76,125,255,0.18)}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F6F8; color: #0F1726; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 52px 64px 20px">
+    <div style="display: flex; align-items: center; gap: 24px">
+      <div style="width: 88px; height: 88px; border-radius: 28px; background: #2F5BFF; display: flex; align-items: center; justify-content: center">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 7v10"></path><path d="M20 10v4"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 38px; font-weight: 800">Aadhaar certificate</span>
+        <span style="font-size: 26px; font-weight: 500; color: #5B6476">Update request · Resident</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span style="height: 96px; padding: 0 30px; border-radius: 48px; background: #EEF2F8; border: 2px solid #CDD5E1; display: flex; align-items: center; font: 700 32px 'Noto Sans Devanagari', sans-serif">हिन्दी</span>
+      <button type="button" style="height: 96px; padding: 0 32px; border-radius: 48px; border: 3px solid #FF9F43; background: transparent; color: #C2410C; font: 700 30px 'Plus Jakarta Sans', sans-serif">Call staff</button>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 28px 48px 8px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Service</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Scan</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Details</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #2F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; animation: glow 2.4s ease-in-out infinite">4</div><div style="flex: 1; height: 6px; background: #E3E7EE"></div></div><span style="font-size: 26px; font-weight: 800">Confirm</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #E3E7EE"></div><div style="width: 68px; height: 68px; border-radius: 34px; border: 3px solid #CDD5E1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #6B7385">5</div><div style="flex: 1; height: 6px"></div></div><span style="font-size: 26px; font-weight: 600; color: #5B6476">Print</span></div>
+  </div>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 36px 64px 0; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px; animation: rise 0.6s ease-out both">
+      <span style="font-size: 64px; font-weight: 700; line-height: 1.2; font-family: 'Noto Sans Devanagari', sans-serif">एक बार सुन लीजिए</span>
+      <span style="font-size: 30px; color: #5B6476">I'm reading every detail aloud. Stop me if anything is wrong.</span>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 4px; padding: 24px 32px; border-radius: 36px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07)" aria-label="Personal details">
+      <span style="font-size: 24px; font-weight: 800; color: #2F5BFF; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 0 10px">Personal</span>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">Full name</span><span style="font: 600 30px 'IBM Plex Mono', monospace">K-A-M-L-A  D-E-V-I</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">C/o</span><span style="font: 600 30px 'IBM Plex Mono', monospace">RAM PRASAD</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">Date of birth</span><span style="font: 600 30px 'IBM Plex Mono', monospace">12 · 03 · 1959</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">Aadhaar</span><span style="font: 600 30px 'IBM Plex Mono', monospace">•••• •••• 4821</span></div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 4px; padding: 24px 32px; border-radius: 36px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07)" aria-label="New address">
+      <span style="font-size: 24px; font-weight: 800; color: #2F5BFF; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 0 10px">New address</span>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin: 4px -16px; padding: 18px 16px; border-radius: 22px; background: rgba(255,159,67,0.12); border: 2px solid #FF9F43">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 28px; font-weight: 700; color: #C2410C">House no. · corrected</span><span style="font: 600 32px 'IBM Plex Mono', monospace"><span style="text-decoration: line-through; color: #6B7385">24</span>  42</span></div>
+        <span style="font-size: 25px; color: #9A3412; font-family: 'Noto Sans Devanagari', sans-serif">आपने कहा “नहीं, 42 है” · only this field changed</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0"><span style="font-size: 28px; color: #5B6476">Street</span><span style="font: 600 30px 'IBM Plex Mono', monospace">GALI NO. 3</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">Landmark</span><span style="font: 600 30px 'IBM Plex Mono', monospace">NEAR GURUDWARA SAHIB</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">Area · City</span><span style="font: 600 30px 'IBM Plex Mono', monospace">MODEL TOWN · LUDHIANA</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #E3E7EE"><span style="font-size: 28px; color: #5B6476">Post office · District</span><span style="font: 600 30px 'IBM Plex Mono', monospace">MODEL TOWN · LUDHIANA</span></div>
+      <div style="position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; margin: 4px -16px 0; padding: 18px 16px; border-radius: 22px; background: rgba(76,125,255,0.16); border: 2px solid #2F5BFF">
+        <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(143,176,255,0.18), transparent); animation: sweep 1.8s linear infinite" aria-hidden="true"></div>
+        <span style="position: relative; display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; color: #1E3FB8"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>State · PIN · reading now</span>
+        <span style="position: relative; font: 600 32px 'IBM Plex Mono', monospace">PUNJAB · 1-4-1-0-0-2</span>
+      </div>
+    </section>
+
+    <div style="display: flex; gap: 18px; margin-top: auto">
+      <a href="Print.dc.html" style="flex: 1.3; height: 140px; border-radius: 44px; background: #0F1726; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 800 38px 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif">हाँ, प्रिंट करें</a>
+      <a href="Questions.dc.html" style="flex: 1; height: 140px; border-radius: 44px; border: 3px solid #CDD5E1; color: #334155; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 34px 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif">कुछ बदलना है</a>
+    </div>
+  </main>
+
+  <footer style="margin: 32px 48px 48px; padding: 28px 40px; border-radius: 44px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); display: flex; align-items: center; gap: 30px">
+    <div style="width: 84px; height: 84px; border-radius: 26px; flex-shrink: 0; background: #2F5BFF; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Microphone listening"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v4"></path></svg></div>
+    <div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+      <span style="font-size: 32px; font-weight: 700; font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif">“हाँ” बोलिए, या जो बदलना है बताइए</span>
+      <span style="font-size: 25px; color: #5B6476">Say “yes” to print, or name what to change</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 7px; height: 70px" aria-hidden="true">
+      <div style="width: 8px; height: 60px; border-radius: 4px; background: #2F5BFF; animation: wave 1.1s ease-in-out infinite; animation-delay: -0.2s"></div>
+      <div style="width: 8px; height: 60px; border-radius: 4px; background: #2F5BFF; animation: wave 1.1s ease-in-out infinite; animation-delay: -0.6s"></div>
+      <div style="width: 8px; height: 60px; border-radius: 4px; background: #2F5BFF; animation: wave 1.1s ease-in-out infinite; animation-delay: -0.3s"></div>
+      <div style="width: 8px; height: 60px; border-radius: 4px; background: #2F5BFF; animation: wave 1.1s ease-in-out infinite; animation-delay: -0.8s"></div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

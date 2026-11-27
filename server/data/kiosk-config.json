@@ -1,0 +1,15 @@
+{
+  "branchName": "Jassian Road",
+  "city": "Ludhiana",
+  "region": "Punjab",
+  "languages": [
+    "pa",
+    "hi",
+    "en"
+  ],
+  "defaultLanguage": "pa",
+  "enabledForms": [
+    "aadhaar-certificate"
+  ],
+  "hardwareMode": "sim"
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin: review the Aadhaar certificate template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5BFF}a:hover{color:#1E3FB8}
+@keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(420px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="box-sizing: border-box; min-height: 1240px; background: #F2F4F8; color: #0F1726; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 32px; background: #F5F6F8; color: #0F1726">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <div style="width: 40px; height: 40px; border-radius: 12px; background: #2F5BFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 7v10"></path><path d="M20 10v4"></path></svg></div>
+      <span style="font-size: 18px; font-weight: 800">Form Help Kiosk · Admin</span>
+      <span style="font-size: 14px; color: #5B6476">Model Town Branch · Ludhiana</span>
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="Admin sections">
+      <a href="#forms" style="padding: 10px 16px; border-radius: 10px; background: #2F5BFF; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">Forms</a>
+      <a href="#kiosk" style="padding: 10px 16px; border-radius: 10px; color: #334155; font-size: 15px; font-weight: 600; text-decoration: none">Kiosk settings</a>
+      <a href="#kiosk" style="padding: 10px 16px; border-radius: 10px; color: #334155; font-size: 15px; font-weight: 600; text-decoration: none">Hardware</a>
+    </nav>
+  </header>
+
+  <div style="max-width: 1440px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+    <section id="kiosk" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DCE1EA">
+      <span style="font-size: 13px; font-weight: 800; color: #4A5568; text-transform: uppercase; letter-spacing: 0.08em">Region</span>
+      <span style="font-size: 16px; font-weight: 700">Punjab</span>
+      <span style="font-size: 13px; font-weight: 800; color: #4A5568; text-transform: uppercase; letter-spacing: 0.08em">Languages</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="padding: 6px 12px; border-radius: 999px; background: #2F5BFF; color: #FFFFFF; font-size: 14px; font-weight: 700">Punjabi · default</span>
+        <span style="padding: 6px 12px; border-radius: 999px; background: #E4EBFF; color: #1E3FB8; font-size: 14px; font-weight: 700">Hindi</span>
+        <span style="padding: 6px 12px; border-radius: 999px; background: #E4EBFF; color: #1E3FB8; font-size: 14px; font-weight: 700">English</span>
+        <button type="button" style="padding: 6px 12px; border-radius: 999px; border: 1px dashed #4A5568; background: #FFFFFF; color: #4A5568; font: 600 14px 'Plus Jakarta Sans', sans-serif">+ Add language</button>
+      </div>
+      <span style="font-size: 13px; font-weight: 800; color: #4A5568; text-transform: uppercase; letter-spacing: 0.08em">Hardware</span>
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 5px; background: #16A34A"></span>Scanner ready · Printer ready (A4)</span>
+    </section>
+
+    <section id="forms" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px; font-weight: 600; color: #4A5568">New form · uploaded PDF, 1 page</span>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.01em">Certificate for Aadhaar Enrolment / Update</h1>
+        <span style="font-size: 15px; color: #4A5568">Gemini found 18 fields in 2 sections. 13 the kiosk fills, 5 stay on paper. 1 needs your review.</span>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <a href="Main.dc.html" style="height: 48px; padding: 0 20px; border-radius: 12px; border: 2px solid #2F5BFF; background: #FFFFFF; color: #2F5BFF; display: flex; align-items: center; font-size: 16px; font-weight: 700; text-decoration: none">Test on kiosk</a>
+        <button type="button" style="height: 48px; padding: 0 20px; border-radius: 12px; border: none; background: #2F5BFF; color: #FFFFFF; font: 700 16px 'Plus Jakarta Sans', sans-serif">Approve &amp; publish</button>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE1EA">
+        <span style="font-size: 14px; font-weight: 700; color: #4A5568">Detected layout</span>
+        <div style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 7px; padding: 16px; border-radius: 8px; border: 1px solid #C9D0DC; background: #FBFCFE" role="img" aria-label="Uploaded certificate with detected fields outlined by source">
+          <div style="position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: #2F5BFF; box-shadow: 0 0 14px 4px rgba(76,125,255,0.4); animation: scan 3.5s ease-in-out infinite alternate" aria-hidden="true"></div>
+          <div style="height: 12px; background: #55585F"></div>
+          <div style="display: flex; gap: 6px"><div style="flex: 1; height: 14px; border: 2px solid #7C3AED; background: #F1EAFE"></div><div style="flex: 1; height: 14px; border: 2px solid #7C3AED; background: #F1EAFE"></div></div>
+          <div style="height: 16px; width: 60%; border: 2px solid #16A34A; background: #E9F8EF"></div>
+          <div style="height: 16px; border: 2px solid #16A34A; background: #E9F8EF"></div>
+          <div style="height: 16px; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+          <div style="height: 16px; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+          <div style="height: 16px; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+          <div style="height: 16px; border: 2px solid #EA580C; background: #FFEFE4"></div>
+          <div style="height: 16px; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+          <div style="height: 16px; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+          <div style="height: 16px; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+          <div style="display: flex; gap: 8px">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 7px">
+              <div style="height: 16px; border: 2px solid #64748B; background: #F1F4F8"></div>
+              <div style="height: 16px; border: 2px solid #64748B; background: #F1F4F8"></div>
+              <div style="height: 16px; width: 50%; border: 2px solid #2F5BFF; background: #E4EBFF"></div>
+              <div style="height: 16px; width: 60%; border: 2px solid #16A34A; background: #E9F8EF"></div>
+            </div>
+            <div style="width: 56px; height: 72px; border: 2px dashed #94A3B8"></div>
+          </div>
+          <div style="height: 12px; background: #55585F; margin-top: 4px"></div>
+          <div style="height: 60px; border: 2px dashed #94A3B8; display: flex; align-items: center; justify-content: center"><span style="font-size: 11px; font-weight: 700; color: #475569">Certifier section · never filled</span></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 13px; font-weight: 700">
+          <span style="color: #16A34A">■ ID scan</span>
+          <span style="color: #2F5BFF">■ Ask by voice</span>
+          <span style="color: #7C3AED">■ Choice question</span>
+          <span style="color: #64748B">■ Auto from PIN</span>
+          <span style="color: #EA580C">■ Review</span>
+          <span style="color: #475569">▢ On paper</span>
+        </div>
+      </div>
+
+      <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE1EA; overflow-x: auto">
+          <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="background: #F2F4F8; text-align: left">
+                <th style="padding: 12px 14px; font-weight: 800">Field on form</th>
+                <th style="padding: 12px 14px; font-weight: 800">What it means</th>
+                <th style="padding: 12px 14px; font-weight: 800">Source</th>
+                <th style="padding: 12px 14px; font-weight: 800">Rule</th>
+                <th style="padding: 12px 14px; font-weight: 800">Kiosk asks (Hindi)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Resident / NRI</td><td style="padding: 10px 14px">Residency status</td><td style="padding: 10px 14px; color: #7C3AED; font-weight: 700">Choice</td><td style="padding: 10px 14px">Tick one</td><td style="padding: 10px 14px">आप भारत में रहते हैं या NRI हैं?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">New / Update</td><td style="padding: 10px 14px">Request type</td><td style="padding: 10px 14px; color: #7C3AED; font-weight: 700">Choice</td><td style="padding: 10px 14px">From service picked</td><td style="padding: 10px 14px; color: #4A5568">Inferred from request</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Aadhaar Number</td><td style="padding: 10px 14px">12-digit ID</td><td style="padding: 10px 14px; color: #16A34A; font-weight: 700">ID scan</td><td style="padding: 10px 14px">Only if Update · Verhoeff</td><td style="padding: 10px 14px; color: #4A5568">Read from card</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Full Name</td><td style="padding: 10px 14px">Name as on Aadhaar</td><td style="padding: 10px 14px; color: #16A34A; font-weight: 700">ID scan</td><td style="padding: 10px 14px">BLOCK LETTERS</td><td style="padding: 10px 14px; color: #4A5568">Read from card</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">C/o</td><td style="padding: 10px 14px">Father's or husband's name</td><td style="padding: 10px 14px; color: #2F5BFF; font-weight: 700">Ask</td><td style="padding: 10px 14px">BLOCK LETTERS</td><td style="padding: 10px 14px">पिता जी या पति का नाम?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">House No./ Bldg./ Apt</td><td style="padding: 10px 14px">New house number</td><td style="padding: 10px 14px; color: #2F5BFF; font-weight: 700">Ask</td><td style="padding: 10px 14px">Required</td><td style="padding: 10px 14px">नए घर का नंबर?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Street/ Road/ Lane</td><td style="padding: 10px 14px">Street of new address</td><td style="padding: 10px 14px; color: #2F5BFF; font-weight: 700">Ask</td><td style="padding: 10px 14px">Optional</td><td style="padding: 10px 14px">गली या सड़क का नाम?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0; background: #FFF6EE"><td style="padding: 10px 14px; font-weight: 700">Landmark</td><td style="padding: 10px 14px">Nearby known place</td><td style="padding: 10px 14px; color: #EA580C; font-weight: 700">Review</td><td style="padding: 10px 14px">Optional? Confirm</td><td style="padding: 10px 14px"><button type="button" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #EA580C; background: #FFFFFF; color: #C2410C; font: 700 13px 'Plus Jakarta Sans', sans-serif">Mark optional</button></td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Area/ Locality/ Sector</td><td style="padding: 10px 14px">Locality</td><td style="padding: 10px 14px; color: #2F5BFF; font-weight: 700">Ask</td><td style="padding: 10px 14px">Required</td><td style="padding: 10px 14px">कौन सा इलाका?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Village/ Town/ City</td><td style="padding: 10px 14px">City or village</td><td style="padding: 10px 14px; color: #2F5BFF; font-weight: 700">Ask</td><td style="padding: 10px 14px">Required</td><td style="padding: 10px 14px">कौन सा शहर या गाँव?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">PIN Code</td><td style="padding: 10px 14px">Postal code</td><td style="padding: 10px 14px; color: #2F5BFF; font-weight: 700">Ask</td><td style="padding: 10px 14px">6 digits · read back</td><td style="padding: 10px 14px">पिन कोड क्या है?</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Post Office · District · State</td><td style="padding: 10px 14px">Postal details</td><td style="padding: 10px 14px; color: #64748B; font-weight: 700">Auto from PIN</td><td style="padding: 10px 14px">Confirmed in read-back</td><td style="padding: 10px 14px; color: #4A5568">Not asked</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Date of Birth</td><td style="padding: 10px 14px">DD MM YYYY boxes</td><td style="padding: 10px 14px; color: #16A34A; font-weight: 700">ID scan</td><td style="padding: 10px 14px">Valid date</td><td style="padding: 10px 14px; color: #4A5568">Read from card</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Issue date</td><td style="padding: 10px 14px">Top-right date boxes</td><td style="padding: 10px 14px; color: #64748B; font-weight: 700">Auto</td><td style="padding: 10px 14px">Today · valid 3 months</td><td style="padding: 10px 14px; color: #4A5568">Not asked</td></tr>
+              <tr style="border-top: 1px solid #E7EAF0"><td style="padding: 10px 14px; font-weight: 700">Photo · Signature · Certifier</td><td style="padding: 10px 14px">Photo, resident sign, certifier sign &amp; stamp</td><td style="padding: 10px 14px; color: #475569; font-weight: 700">On paper</td><td style="padding: 10px 14px">Left blank</td><td style="padding: 10px 14px; color: #4A5568">Explained at print</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 14px">
+          <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DCE1EA">
+            <span style="font-size: 15px; font-weight: 800">Form-wide rules Gemini found</span>
+            <span style="font-size: 14px; color: #4A5568; line-height: 1.55">All values in block letters · Aadhaar number only for update requests · plain A4, no letterhead · valid 3 months from issue date</span>
+          </div>
+          <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DCE1EA">
+            <span style="font-size: 15px; font-weight: 800">Kiosk tells the resident after printing</span>
+            <span style="font-size: 14px; color: #4A5568; line-height: 1.55">Paste a 3.5 × 4.5 cm colour photo · sign or thumb · get a listed certifier to sign and stamp the form and photo · submit within 3 months</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

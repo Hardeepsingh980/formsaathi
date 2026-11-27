@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Printing and next steps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5BFF}a:hover{color:#1E3FB8}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(76,125,255,0)}50%{box-shadow:0 0 0 16px rgba(76,125,255,0.18)}}
+@keyframes paper{0%{transform:translateY(-100%)}65%,100%{transform:translateY(0)}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:0.3}}
+@keyframes count{from{stroke-dashoffset:0}to{stroke-dashoffset:276}}
+@keyframes bob{0%,100%{transform:rotateX(14deg) translateY(0)}50%{transform:rotateX(14deg) translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F6F8; color: #0F1726; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 52px 64px 20px">
+    <div style="display: flex; align-items: center; gap: 24px">
+      <div style="width: 88px; height: 88px; border-radius: 28px; background: #2F5BFF; display: flex; align-items: center; justify-content: center">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 7v10"></path><path d="M20 10v4"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 38px; font-weight: 800">Aadhaar certificate</span>
+        <span style="font-size: 26px; font-weight: 500; color: #5B6476">Update request · Resident</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span style="height: 96px; padding: 0 30px; border-radius: 48px; background: #EEF2F8; border: 2px solid #CDD5E1; display: flex; align-items: center; font: 700 32px 'Noto Sans Devanagari', sans-serif">हिन्दी</span>
+      <button type="button" style="height: 96px; padding: 0 32px; border-radius: 48px; border: 3px solid #FF9F43; background: transparent; color: #C2410C; font: 700 30px 'Plus Jakarta Sans', sans-serif">Call staff</button>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 28px 48px 8px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Service</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Scan</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Details</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="flex: 1; height: 6px; background: #16A34A"></div></div><span style="font-size: 26px; font-weight: 600; color: #15803D">Confirm</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="display: flex; align-items: center; width: 100%"><div style="flex: 1; height: 6px; background: #16A34A"></div><div style="width: 68px; height: 68px; border-radius: 34px; background: #2F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; animation: glow 2.4s ease-in-out infinite">5</div><div style="flex: 1; height: 6px"></div></div><span style="font-size: 26px; font-weight: 800">Print</span></div>
+  </div>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 30px 64px 0; gap: 26px">
+    <div style="display: flex; flex-direction: column; gap: 6px; animation: rise 0.6s ease-out both">
+      <span style="font-size: 60px; font-weight: 700; line-height: 1.2; font-family: 'Noto Sans Devanagari', sans-serif">फ़ॉर्म प्रिंट हो रहा है</span>
+      <span style="font-size: 30px; color: #5B6476">Take it from the tray below the screen</span>
+    </div>
+
+    <div style="position: relative; height: 560px; perspective: 1600px; display: flex; justify-content: center" role="img" aria-label="Animated printer printing the filled certificate">
+      <div style="position: absolute; bottom: 10px; width: 640px; height: 90px; border-radius: 50%; background: rgba(76,125,255,0.16); filter: blur(28px)"></div>
+      <div style="position: relative; width: 620px; height: 520px; transform-style: preserve-3d; animation: bob 5s ease-in-out infinite">
+        <div style="position: absolute; left: 110px; top: 0; width: 400px; height: 150px; border-radius: 10px 10px 0 0; background: #E9EDF5; transform-origin: 50% 100%; transform: rotateX(-18deg)"></div>
+        <div style="position: absolute; left: 0; top: 110px; width: 620px; height: 120px; border-radius: 40px 40px 0 0; background: #D5DBE4; transform-origin: 50% 100%; transform: rotateX(48deg)"></div>
+        <div style="position: absolute; left: 0; top: 200px; width: 620px; height: 190px; border-radius: 0 0 40px 40px; background: #E6EAF0; box-shadow: 0 30px 60px rgba(15,23,38,0.14)">
+          <div style="position: absolute; left: 70px; top: 46px; width: 480px; height: 20px; border-radius: 10px; background: #070B16"></div>
+          <div style="position: absolute; right: 50px; bottom: 34px; display: flex; gap: 14px">
+            <div style="width: 18px; height: 18px; border-radius: 9px; background: #16A34A; animation: led 0.8s ease-in-out infinite"></div>
+            <div style="width: 18px; height: 18px; border-radius: 9px; background: #CDD5E1"></div>
+          </div>
+          <span style="position: absolute; left: 50px; bottom: 26px; font-size: 22px; font-weight: 700; color: #6B7385; letter-spacing: 0.1em">A4 · PRINTING</span>
+        </div>
+        <div style="position: absolute; left: 100px; top: 256px; width: 420px; height: 300px; overflow: hidden">
+          <div style="width: 420px; height: 300px; box-sizing: border-box; background: #FFFFFF; border-radius: 0 0 8px 8px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 30px rgba(15,23,38,0.14); animation: paper 4s ease-out infinite">
+            <div style="height: 18px; border-radius: 3px; background: #4A4F5C; display: flex; align-items: center; justify-content: center"><span style="font-size: 10px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.06em">CERTIFICATE FOR AADHAAR ENROLMENT/ UPDATE</span></div>
+            <div style="display: flex; gap: 14px">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 9px">
+                <div style="display: flex; gap: 8px; align-items: center"><div style="width: 60px; height: 6px; background: #B8C0D0"></div><div style="flex: 1; height: 16px; border: 1.5px solid #4A4F5C; display: flex; align-items: center; padding-left: 6px"><span style="font: 700 10px monospace; color: #1F3FB0">KAMLA DEVI</span></div></div>
+                <div style="display: flex; gap: 8px; align-items: center"><div style="width: 60px; height: 6px; background: #B8C0D0"></div><div style="flex: 1; height: 16px; border: 1.5px solid #4A4F5C; display: flex; align-items: center; padding-left: 6px"><span style="font: 700 10px monospace; color: #1F3FB0">RAM PRASAD</span></div></div>
+                <div style="display: flex; gap: 8px; align-items: center"><div style="width: 60px; height: 6px; background: #B8C0D0"></div><div style="flex: 1; height: 16px; border: 1.5px solid #4A4F5C; display: flex; align-items: center; padding-left: 6px"><span style="font: 700 10px monospace; color: #1F3FB0">42, GALI NO. 3</span></div></div>
+                <div style="display: flex; gap: 8px; align-items: center"><div style="width: 60px; height: 6px; background: #B8C0D0"></div><div style="flex: 1; height: 16px; border: 1.5px solid #4A4F5C; display: flex; align-items: center; padding-left: 6px"><span style="font: 700 10px monospace; color: #1F3FB0">MODEL TOWN</span></div></div>
+                <div style="display: flex; gap: 8px; align-items: center"><div style="width: 60px; height: 6px; background: #B8C0D0"></div><div style="flex: 1; height: 16px; border: 1.5px solid #4A4F5C; display: flex; align-items: center; padding-left: 6px"><span style="font: 700 10px monospace; color: #1F3FB0">LUDHIANA · 141002</span></div></div>
+              </div>
+              <div style="width: 74px; height: 92px; border: 2px dashed #FF9F43; display: flex; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 700; color: #B45309; text-align: center">PHOTO</span></div>
+            </div>
+            <div style="height: 14px; border-radius: 3px; background: #4A4F5C; margin-top: 6px"></div>
+            <div style="height: 8px; width: 70%; background: #D5DAE4"></div>
+            <div style="height: 8px; width: 55%; background: #D5DAE4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 14px" aria-label="What to do next">
+      <span style="font-size: 26px; font-weight: 800; color: #2F5BFF; letter-spacing: 0.08em; text-transform: uppercase">Before you submit</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; border-radius: 32px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); animation: rise 0.5s ease-out both; animation-delay: 0.3s"><span style="width: 56px; height: 56px; border-radius: 28px; background: #2F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">1</span><span style="font-size: 32px; font-weight: 700; font-family: 'Noto Sans Devanagari', sans-serif">फ़ोटो चिपकाइए</span><span style="font-size: 24px; color: #5B6476">Recent colour photo, 3.5 × 4.5 cm</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; border-radius: 32px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); animation: rise 0.5s ease-out both; animation-delay: 0.45s"><span style="width: 56px; height: 56px; border-radius: 28px; background: #2F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">2</span><span style="font-size: 32px; font-weight: 700; font-family: 'Noto Sans Devanagari', sans-serif">साइन या अंगूठा</span><span style="font-size: 24px; color: #5B6476">In the box under the photo</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; border-radius: 32px; background: #FFFFFF; border: 2px solid #FF9F43; animation: rise 0.5s ease-out both; animation-delay: 0.6s"><span style="width: 56px; height: 56px; border-radius: 28px; background: #FF9F43; color: #0F1726; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">3</span><span style="font-size: 32px; font-weight: 700; font-family: 'Noto Sans Devanagari', sans-serif">अधिकारी से मोहर</span><span style="font-size: 24px; color: #5B6476">Gazetted officer, Tehsildar, MP/MLA or Panchayat head signs, stamps the form and photo</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 28px; border-radius: 32px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); animation: rise 0.5s ease-out both; animation-delay: 0.75s"><span style="width: 56px; height: 56px; border-radius: 28px; background: #2F5BFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">4</span><span style="font-size: 32px; font-weight: 700; font-family: 'Noto Sans Devanagari', sans-serif">आधार केंद्र पर जमा</span><span style="font-size: 24px; color: #5B6476">Within 3 months of today's date</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin: 30px 48px 48px; padding: 26px 40px; border-radius: 44px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); display: flex; align-items: center; gap: 30px">
+    <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="Resetting in 10 seconds">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#E3E7EE" stroke-width="8"></circle>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#16A34A" stroke-width="8" stroke-linecap="round" stroke-dasharray="276" transform="rotate(-90 50 50)" style="animation: count 10s linear infinite"></circle>
+      <text x="50" y="60" text-anchor="middle" font-size="30" font-weight="800" fill="#0F1726" font-family="Plus Jakarta Sans, sans-serif">10</text>
+    </svg>
+    <div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+      <span style="font-size: 32px; font-weight: 700">Your details are deleted from this kiosk</span>
+      <span style="font-size: 25px; color: #5B6476">Say “phir se” to hear the steps again</span>
+    </div>
+    <a href="Main.dc.html" style="height: 96px; padding: 0 34px; border-radius: 48px; background: #0F1726; color: #FFFFFF; display: flex; align-items: center; text-decoration: none; font: 800 30px 'Plus Jakarta Sans', sans-serif">Done</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

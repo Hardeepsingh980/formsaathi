@@ -1,0 +1,22 @@
+# docker compose up --build   →   kiosk at http://localhost:8080, admin at http://localhost:8080/admin
+#
+# Starts without any keys or .env file. Without GEMINI_API_KEY the kiosk shows "Gemini API key not set"
+# and a sample-data tour of every screen. To turn voice on, copy .env.example to .env, add the key,
+# and run the command again. Compose reads .env in this folder for the ${...} values below.
+services:
+  formsaathi:
+    build: .
+    image: formsaathi:latest
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_LIVE_MODEL: ${GEMINI_LIVE_MODEL:-gemini-3.8-live}
+      GEMINI_LIVE_VOICE: ${GEMINI_LIVE_VOICE:-Sulafat}
+      GEMINI_LIVE_API_VERSION: ${GEMINI_LIVE_API_VERSION:-v1beta}
+      GEMINI_VISION_MODEL: ${GEMINI_VISION_MODEL:-gemini-3.8-flash}
+      GEMINI_ADMIN_MODEL: ${GEMINI_ADMIN_MODEL:-}
+      HARDWARE_MODE: ${HARDWARE_MODE:-sim}
+      ADMIN_PIN: ${ADMIN_PIN:-1234}
+    restart: unless-stopped

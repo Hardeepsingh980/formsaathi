@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+.claude
+.DS_Store
+**/node_modules
+**/dist
+docs
+scripts
+server/data/drafts/*
+voice-e2e-output.pdf
+*.log

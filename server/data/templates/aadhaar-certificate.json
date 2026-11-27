@@ -1,0 +1,580 @@
+{
+  "id": "aadhaar-certificate",
+  "title": "Certificate for Aadhaar Enrolment / Update",
+  "shortTitle": "Aadhaar certificate",
+  "summary": "Address change · 2 minutes · printed on A4",
+  "useWhen": "Only when the visitor has NO proof-of-address (or proof-of-identity) document in their own name for the new address, so a gazetted officer, Tehsildar, MP/MLA or Panchayat head must certify their details. If they have a document like an electricity bill, bank passbook or rent agreement, use Form 1 instead.",
+  "pdfPath": "forms/aadhaar-certificate.pdf",
+  "pdfPage": 0,
+  "pageSize": {
+    "width": 595.276,
+    "height": 841.89
+  },
+  "rules": [
+    "BLOCK_LETTERS",
+    "LATIN_SCRIPT"
+  ],
+  "validityDays": 90,
+  "documents": [
+    "Original Aadhaar card (for an update)",
+    "One recent colour photo, 3.5 × 4.5 cm"
+  ],
+  "scan": {
+    "document": "Aadhaar card",
+    "skipWhen": "request_type=new"
+  },
+  "sections": [
+    {
+      "id": "personal",
+      "label": "Personal"
+    },
+    {
+      "id": "address",
+      "label": "New address"
+    }
+  ],
+  "fields": [
+    {
+      "id": "issue_date",
+      "label": "Issue date",
+      "meaning": "Date the certificate is issued (today)",
+      "type": "date",
+      "source": "auto",
+      "auto": "today",
+      "required": true,
+      "page": 0,
+      "boxes": [
+        {
+          "x": 398.62,
+          "y": 774.82,
+          "w": 36.28,
+          "h": 16.01,
+          "cells": 2
+        },
+        {
+          "x": 447.66,
+          "y": 774.82,
+          "w": 36.28,
+          "h": 16.01,
+          "cells": 2
+        },
+        {
+          "x": 496.7,
+          "y": 774.82,
+          "w": 72.56,
+          "h": 16.01,
+          "cells": 4
+        }
+      ]
+    },
+    {
+      "id": "residency",
+      "label": "Resident / NRI",
+      "meaning": "Whether the person lives in India (resident) or is a Non-Resident Indian",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "options": [
+        {
+          "value": "resident",
+          "label": {
+            "en": "Resident",
+            "hi": "निवासी",
+            "pa": "ਨਿਵਾਸੀ"
+          },
+          "box": {
+            "x": 129.59,
+            "y": 734.95,
+            "w": 18.14,
+            "h": 16.01
+          }
+        },
+        {
+          "value": "nri",
+          "label": {
+            "en": "NRI",
+            "hi": "NRI",
+            "pa": "NRI"
+          },
+          "box": {
+            "x": 222.61,
+            "y": 734.95,
+            "w": 18.14,
+            "h": 16.01
+          }
+        }
+      ],
+      "askPrompt": {
+        "en": "Do you live in India, or are you an NRI?",
+        "hi": "आप भारत में रहते हैं या NRI हैं?",
+        "pa": "ਤੁਸੀਂ ਭਾਰਤ ਵਿੱਚ ਰਹਿੰਦੇ ਹੋ ਜਾਂ NRI ਹੋ?"
+      }
+    },
+    {
+      "id": "request_type",
+      "label": "Request type",
+      "meaning": "New Aadhaar enrolment, or an update to an existing Aadhaar (address change is an update)",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "options": [
+        {
+          "value": "update",
+          "label": {
+            "en": "Update",
+            "hi": "अपडेट",
+            "pa": "ਅੱਪਡੇਟ"
+          },
+          "box": {
+            "x": 488.31,
+            "y": 734.95,
+            "w": 18.14,
+            "h": 16.01
+          }
+        },
+        {
+          "value": "new",
+          "label": {
+            "en": "New",
+            "hi": "नया",
+            "pa": "ਨਵਾਂ"
+          },
+          "box": {
+            "x": 377.22,
+            "y": 734.95,
+            "w": 18.14,
+            "h": 16.01
+          }
+        }
+      ],
+      "askPrompt": {
+        "en": "Is this a new Aadhaar, or an update to your Aadhaar?",
+        "hi": "नया आधार बनवाना है या अपडेट करना है?",
+        "pa": "ਨਵਾਂ ਆਧਾਰ ਬਣਵਾਉਣਾ ਹੈ ਜਾਂ ਅੱਪਡੇਟ ਕਰਨਾ ਹੈ?"
+      }
+    },
+    {
+      "id": "aadhaar_number",
+      "label": "Aadhaar Number",
+      "meaning": "The person's 12-digit Aadhaar number",
+      "type": "digits",
+      "source": "scan",
+      "required": true,
+      "validate": {
+        "length": 12,
+        "checksum": "verhoeff"
+      },
+      "mask": "last4",
+      "section": "personal",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.34,
+          "y": 710.26,
+          "w": 264.15,
+          "h": 17.1,
+          "cells": 12
+        }
+      ],
+      "askPrompt": {
+        "en": "Your 12-digit Aadhaar number, slowly?",
+        "hi": "आपका 12 अंकों का आधार नंबर, धीरे-धीरे बताइए?",
+        "pa": "ਤੁਹਾਡਾ 12 ਅੰਕਾਂ ਦਾ ਆਧਾਰ ਨੰਬਰ, ਹੌਲੀ-ਹੌਲੀ ਦੱਸੋ?"
+      },
+      "when": "request_type=update"
+    },
+    {
+      "id": "full_name",
+      "label": "Full Name",
+      "meaning": "The person's full name, as on their Aadhaar",
+      "type": "text",
+      "source": "scan",
+      "required": true,
+      "section": "personal",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 686.49,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        },
+        {
+          "x": 129.59,
+          "y": 662.72,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Your full name, as on your Aadhaar?",
+        "hi": "आपका पूरा नाम, जैसा आधार पर है?",
+        "pa": "ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਂ, ਜਿਵੇਂ ਆਧਾਰ 'ਤੇ ਹੈ?"
+      },
+      "readAs": "letters"
+    },
+    {
+      "id": "care_of",
+      "label": "C/o",
+      "meaning": "Father's or husband's name (care of)",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "section": "personal",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 638.94,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Your father's or husband's name?",
+        "hi": "पिता जी या पति का नाम?",
+        "pa": "ਪਿਤਾ ਜੀ ਜਾਂ ਪਤੀ ਦਾ ਨਾਂ?"
+      },
+      "readAs": "letters"
+    },
+    {
+      "id": "house_no",
+      "label": "House No./ Bldg./ Apt",
+      "meaning": "House, building or flat number of the new address",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 615.17,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Your new house number?",
+        "hi": "नए घर का नंबर?",
+        "pa": "ਨਵੇਂ ਘਰ ਦਾ ਨੰਬਰ?"
+      }
+    },
+    {
+      "id": "street",
+      "label": "Street/ Road/ Lane",
+      "meaning": "Street, road or lane of the new address",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 591.39,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Street or lane name?",
+        "hi": "गली या सड़क का नाम?",
+        "pa": "ਗਲੀ ਜਾਂ ਸੜਕ ਦਾ ਨਾਂ?"
+      }
+    },
+    {
+      "id": "landmark",
+      "label": "Landmark",
+      "meaning": "A well-known place near the new address",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 567.62,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 50
+        }
+      ],
+      "askPrompt": {
+        "en": "Any landmark near your home?",
+        "hi": "घर के पास कोई जानी-पहचानी जगह है?",
+        "pa": "ਘਰ ਦੇ ਨੇੜੇ ਕੋਈ ਜਾਣੀ-ਪਛਾਣੀ ਥਾਂ ਹੈ?"
+      }
+    },
+    {
+      "id": "area_locality",
+      "label": "Area/ Locality/ Sector",
+      "meaning": "Area, locality, colony or sector of the new address",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 543.85,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Which area or locality?",
+        "hi": "कौन सा इलाका?",
+        "pa": "ਕਿਹੜਾ ਇਲਾਕਾ?"
+      }
+    },
+    {
+      "id": "village_town_city",
+      "label": "Village/ Town/ City",
+      "meaning": "Village, town or city of the new address",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 520.07,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Which city or village?",
+        "hi": "कौन सा शहर या गाँव?",
+        "pa": "ਕਿਹੜਾ ਸ਼ਹਿਰ ਜਾਂ ਪਿੰਡ?"
+      }
+    },
+    {
+      "id": "post_office",
+      "label": "Post Office",
+      "meaning": "Post office for the new address (filled from the PIN code)",
+      "type": "text",
+      "source": "auto",
+      "auto": "pin",
+      "required": true,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 496.3,
+          "w": 439.34,
+          "h": 17.1,
+          "cells": 20
+        }
+      ],
+      "askPrompt": {
+        "en": "Which post office?",
+        "hi": "आपका डाकघर कौन सा है?",
+        "pa": "ਤੁਹਾਡਾ ਡਾਕਘਰ ਕਿਹੜਾ ਹੈ?"
+      }
+    },
+    {
+      "id": "district",
+      "label": "District",
+      "meaning": "District of the new address (filled from the PIN code)",
+      "type": "text",
+      "source": "auto",
+      "auto": "pin",
+      "required": true,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 471.52,
+          "w": 329.48,
+          "h": 17.1,
+          "cells": 15
+        }
+      ],
+      "askPrompt": {
+        "en": "Which district?",
+        "hi": "कौन सा ज़िला?",
+        "pa": "ਕਿਹੜਾ ਜ਼ਿਲ੍ਹਾ?"
+      }
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "meaning": "State of the new address (filled from the PIN code)",
+      "type": "text",
+      "source": "auto",
+      "auto": "pin",
+      "required": true,
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 448.12,
+          "w": 329.48,
+          "h": 17.1,
+          "cells": 15
+        }
+      ],
+      "askPrompt": {
+        "en": "Which state?",
+        "hi": "कौन सा राज्य?",
+        "pa": "ਕਿਹੜਾ ਰਾਜ?"
+      }
+    },
+    {
+      "id": "pin_code",
+      "label": "PIN Code",
+      "meaning": "6-digit postal PIN code of the new address",
+      "type": "digits",
+      "source": "ask",
+      "required": true,
+      "validate": {
+        "length": 6,
+        "pattern": "^[1-9][0-9]{5}$"
+      },
+      "section": "address",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 390.35,
+          "w": 131.74,
+          "h": 17.1,
+          "cells": 6
+        }
+      ],
+      "askPrompt": {
+        "en": "What is the PIN code?",
+        "hi": "पिन कोड क्या है?",
+        "pa": "ਪਿੰਨ ਕੋਡ ਕੀ ਹੈ?"
+      }
+    },
+    {
+      "id": "dob",
+      "label": "Date of Birth",
+      "meaning": "The person's date of birth",
+      "type": "date",
+      "source": "scan",
+      "required": true,
+      "section": "personal",
+      "page": 0,
+      "boxes": [
+        {
+          "x": 129.59,
+          "y": 360.97,
+          "w": 43.85,
+          "h": 17.1,
+          "cells": 2
+        },
+        {
+          "x": 179.91,
+          "y": 360.97,
+          "w": 43.85,
+          "h": 17.1,
+          "cells": 2
+        },
+        {
+          "x": 230.22,
+          "y": 360.97,
+          "w": 87.79,
+          "h": 17.1,
+          "cells": 4
+        }
+      ],
+      "askPrompt": {
+        "en": "Your date of birth?",
+        "hi": "आपकी जन्म तिथि?",
+        "pa": "ਤੁਹਾਡੀ ਜਨਮ ਤਾਰੀਖ਼?"
+      }
+    },
+    {
+      "id": "signature",
+      "label": "Signature / thumb",
+      "meaning": "Resident's signature or thumb impression",
+      "type": "signature",
+      "source": "paper",
+      "required": false,
+      "page": 0,
+      "boxes": [
+        {
+          "x": 327.09,
+          "y": 360.96,
+          "w": 132.21,
+          "h": 75.62
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "meaning": "Recent colour photograph, cross-signed and stamped by the certifier",
+      "type": "photo",
+      "source": "paper",
+      "required": false,
+      "page": 0,
+      "boxes": [
+        {
+          "x": 471.3,
+          "y": 361.8,
+          "w": 98.21,
+          "h": 126.56
+        }
+      ]
+    }
+  ],
+  "paperSteps": [
+    {
+      "id": "photo",
+      "title": {
+        "en": "Paste a photo",
+        "hi": "फ़ोटो चिपकाइए",
+        "pa": "ਫ਼ੋਟੋ ਚਿਪਕਾਓ"
+      },
+      "detail": "Recent colour photo, 3.5 × 4.5 cm, in the photo box"
+    },
+    {
+      "id": "sign",
+      "title": {
+        "en": "Sign or thumb",
+        "hi": "साइन या अंगूठा",
+        "pa": "ਦਸਤਖ਼ਤ ਜਾਂ ਅੰਗੂਠਾ"
+      },
+      "detail": "In the signature box next to the photo"
+    },
+    {
+      "id": "certifier",
+      "highlight": true,
+      "title": {
+        "en": "Get it stamped",
+        "hi": "अधिकारी से मोहर",
+        "pa": "ਅਫ਼ਸਰ ਤੋਂ ਮੋਹਰ"
+      },
+      "detail": "Gazetted officer, Tehsildar, MP/MLA or Panchayat head signs and stamps the form and photo"
+    },
+    {
+      "id": "submit",
+      "title": {
+        "en": "Submit at Aadhaar centre",
+        "hi": "आधार केंद्र पर जमा",
+        "pa": "ਆਧਾਰ ਕੇਂਦਰ 'ਤੇ ਜਮ੍ਹਾਂ"
+      },
+      "detail": "Within 3 months of today's date"
+    }
+  ]
+}

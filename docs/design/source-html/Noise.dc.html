@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Noisy room recovery</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F5BFF}a:hover{color:#1E3FB8}
+@keyframes jitter{0%,100%{transform:scaleY(0.45)}20%{transform:scaleY(1)}40%{transform:scaleY(0.6)}60%{transform:scaleY(0.95)}80%{transform:scaleY(0.5)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes noiseIn{0%,100%{opacity:0.25;transform:scaleX(0.6)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@keyframes pop{0%{transform:scale(0.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; display: flex; flex-direction: column; background: #F5F6F8; color: #0F1726; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 52px 64px 20px">
+    <div style="display: flex; align-items: center; gap: 24px">
+      <div style="width: 88px; height: 88px; border-radius: 28px; background: #2F5BFF; display: flex; align-items: center; justify-content: center">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4"></path><path d="M8 7v10"></path><path d="M12 4v16"></path><path d="M16 7v10"></path><path d="M20 10v4"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 38px; font-weight: 800">Aadhaar certificate</span>
+        <span style="font-size: 26px; font-weight: 500; color: #5B6476">Asking: PIN code</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span style="height: 96px; padding: 0 30px; border-radius: 48px; background: #EEF2F8; border: 2px solid #CDD5E1; display: flex; align-items: center; font: 700 32px 'Noto Sans Devanagari', sans-serif">हिन्दी</span>
+      <button type="button" style="height: 96px; padding: 0 32px; border-radius: 48px; border: 3px solid #FF9F43; background: transparent; color: #C2410C; font: 700 30px 'Plus Jakarta Sans', sans-serif">Call staff</button>
+    </div>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; padding: 40px 64px 0; gap: 34px">
+    <div style="position: relative; width: 760px; height: 300px; display: flex; align-items: center; justify-content: center; gap: 40px" role="img" aria-label="Noise waves reaching the kiosk microphone">
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-end" aria-hidden="true">
+        <div style="width: 120px; height: 10px; border-radius: 5px; background: #FDBA74; animation: noiseIn 1.6s ease-in-out infinite"></div>
+        <div style="width: 170px; height: 10px; border-radius: 5px; background: #FB923C; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -0.4s"></div>
+        <div style="width: 90px; height: 10px; border-radius: 5px; background: #FDBA74; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -0.8s"></div>
+        <div style="width: 150px; height: 10px; border-radius: 5px; background: #FB923C; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -1.2s"></div>
+      </div>
+      <div style="width: 220px; height: 220px; border-radius: 56px; background: #FFFFFF; border: 3px solid #FF9F43; box-shadow: 0 2px 0 #FED7AA, 0 26px 50px rgba(234,88,12,0.16); display: flex; align-items: center; justify-content: center; animation: shake 0.5s ease-in-out infinite">
+        <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v4"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start" aria-hidden="true">
+        <div style="width: 150px; height: 10px; border-radius: 5px; background: #FB923C; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -0.6s"></div>
+        <div style="width: 100px; height: 10px; border-radius: 5px; background: #FDBA74; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -1s"></div>
+        <div style="width: 170px; height: 10px; border-radius: 5px; background: #FB923C; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -0.2s"></div>
+        <div style="width: 120px; height: 10px; border-radius: 5px; background: #FDBA74; animation: noiseIn 1.6s ease-in-out infinite; animation-delay: -1.4s"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; animation: rise 0.6s ease-out both">
+      <span style="font-size: 72px; font-weight: 700; line-height: 1.2; font-family: 'Noto Sans Devanagari', sans-serif">यहाँ थोड़ा शोर है</span>
+      <span style="font-size: 34px; color: #5B6476">It's a bit noisy. I didn't want to guess your PIN.</span>
+    </div>
+
+    <div style="width: 100%; display: flex; align-items: center; gap: 24px; padding: 28px 36px; border-radius: 36px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); box-sizing: border-box">
+      <span style="font-size: 28px; font-weight: 700; color: #C2410C; width: 230px">Background noise</span>
+      <div style="flex: 1; display: flex; align-items: flex-end; gap: 8px; height: 70px" aria-hidden="true">
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #16A34A; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.1s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #16A34A; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.3s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #FBBF24; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.5s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #FBBF24; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.2s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #FF9F43; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.6s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #FF9F43; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.4s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #F97316; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.7s"></div>
+        <div style="flex: 1; height: 70px; border-radius: 4px; background: #F97316; transform-origin: bottom; animation: jitter 0.9s ease-in-out infinite; animation-delay: -0.15s"></div>
+      </div>
+      <span style="font-size: 28px; font-weight: 800; color: #C2410C">High</span>
+    </div>
+
+    <div style="width: 100%; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: center; gap: 28px; padding: 30px 36px; border-radius: 36px; background: #EEF2F8; animation: rise 0.6s ease-out both; animation-delay: 0.2s">
+        <div style="width: 96px; height: 96px; border-radius: 30px; background: #FF9F43; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3z"></path><path d="M3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 700; font-family: 'Noto Sans Devanagari', sans-serif">हेडफ़ोन पहन लीजिए</span><span style="font-size: 26px; color: #5B6476">The mic on the headset blocks out the room</span></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 22px; padding: 30px 36px; border-radius: 36px; background: #EEF2F8; border: 3px solid #2F5BFF; animation: rise 0.6s ease-out both; animation-delay: 0.4s">
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 700; font-family: 'Noto Sans Devanagari', sans-serif">एक-एक अंक धीरे बोलिए</span><span style="font-size: 26px; color: #5B6476">Or say the PIN slowly, one digit at a time</span></div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
+          <span style="height: 110px; border-radius: 22px; background: #FFFFFF; color: #0F1726; box-shadow: 0 6px 0 #CDD5E1, 0 16px 30px rgba(15,23,38,0.08); display: flex; align-items: center; justify-content: center; font: 600 56px 'IBM Plex Mono', monospace; animation: pop 0.5s ease-out both; animation-delay: 0.6s">1</span>
+          <span style="height: 110px; border-radius: 22px; background: #FFFFFF; color: #0F1726; box-shadow: 0 6px 0 #CDD5E1, 0 16px 30px rgba(15,23,38,0.08); display: flex; align-items: center; justify-content: center; font: 600 56px 'IBM Plex Mono', monospace; animation: pop 0.5s ease-out both; animation-delay: 0.9s">4</span>
+          <span style="height: 110px; border-radius: 22px; background: #FFFFFF; color: #0F1726; box-shadow: 0 6px 0 #CDD5E1, 0 16px 30px rgba(15,23,38,0.08); display: flex; align-items: center; justify-content: center; font: 600 56px 'IBM Plex Mono', monospace; animation: pop 0.5s ease-out both; animation-delay: 1.2s">1</span>
+          <span style="height: 110px; border-radius: 22px; background: #FFFFFF; color: #0F1726; box-shadow: 0 6px 0 #CDD5E1, 0 16px 30px rgba(15,23,38,0.08); display: flex; align-items: center; justify-content: center; font: 600 56px 'IBM Plex Mono', monospace; animation: pop 0.5s ease-out both; animation-delay: 1.5s">0</span>
+          <span style="height: 110px; border-radius: 22px; border: 4px solid #2F5BFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 600 56px 'IBM Plex Mono', monospace; color: #2F5BFF">_</span>
+          <span style="height: 110px; border-radius: 22px; border: 3px dashed #CDD5E1; box-sizing: border-box"></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 100%; display: flex; gap: 18px; margin-top: auto">
+      <a href="Questions.dc.html" style="flex: 1; height: 130px; border-radius: 40px; border: 3px solid #CDD5E1; color: #334155; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 32px 'Plus Jakarta Sans', sans-serif">Back to questions</a>
+      <button type="button" style="flex: 1; height: 130px; border-radius: 40px; border: none; background: #FF9F43; color: #0F1726; font: 800 32px 'Plus Jakarta Sans', sans-serif">Call staff to help</button>
+    </div>
+  </main>
+
+  <footer style="margin: 32px 48px 48px; padding: 28px 40px; border-radius: 44px; background: #FFFFFF; border: 2px solid #E3E7EE; box-shadow: 0 14px 34px rgba(15,23,38,0.07); display: flex; align-items: center; gap: 24px">
+    <span style="font-size: 26px; font-weight: 700; color: #5B6476">Rule</span>
+    <span style="font-size: 28px; line-height: 1.4">Never guesses. After 2 unclear tries it switches to digit-by-digit, then offers staff.</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1286 @@
+{
+  "id": "aadhaar-form-1",
+  "title": "Form 1: Aadhaar Enrolment and Update Form (Adults aged 18 and above)",
+  "shortTitle": "Aadhaar Form 1",
+  "summary": "Enrolment or update · 5 minutes · printed on A4",
+  "useWhen": "The main Aadhaar application form: a new enrolment, or any update (address, name, date of birth, gender, mobile, email, photo/biometrics), when the visitor has their own supporting documents (for an address change: an electricity bill, bank passbook, rent agreement or similar in their name) or a head of family who can confirm. For an address change with no such document, use the certificate instead.",
+  "pdfPath": "forms/aadhaar-form-1.pdf",
+  "pdfPage": 0,
+  "pageSize": {
+    "width": 612,
+    "height": 792
+  },
+  "rules": [
+    "Fill the form in capital (block) letters only.",
+    "For enrolment, all demographic information and address details must be filled.",
+    "For update, fill only the information to be updated along with the 12-digit Aadhaar number.",
+    "Original supporting documents must be presented at the enrolment centre for electronic verification.",
+    "Aadhaar enrolment is free. Update charges are ₹75 for demographic and ₹125 for biometric updates."
+  ],
+  "validityDays": 30,
+  "documents": [
+    "Proof of Identity (POI)",
+    "Proof of Address (POA)",
+    "Proof of Date of Birth (PDB)",
+    "Proof of Relationship (POR) (for Head of Family based enrolment/update)",
+    "Valid Indian Passport (mandatory for NRIs)"
+  ],
+  "scan": {
+    "document": "Aadhaar card",
+    "skipWhen": "purpose=enrolment"
+  },
+  "sections": [
+    {
+      "id": "service_type",
+      "label": "Application Type & Purpose"
+    },
+    {
+      "id": "personal",
+      "label": "Demographic Information"
+    },
+    {
+      "id": "address",
+      "label": "Address Information"
+    },
+    {
+      "id": "documents",
+      "label": "Supporting Documents"
+    },
+    {
+      "id": "head_of_family",
+      "label": "Head of Family (HoF) Details"
+    },
+    {
+      "id": "verification",
+      "label": "Verification & Signatures"
+    }
+  ],
+  "fields": [
+    {
+      "id": "purpose",
+      "label": "Purpose",
+      "meaning": "Whether this application is for a new Aadhaar enrolment or an update",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "service_type",
+      "stage": "service",
+      "multi": false,
+      "options": [
+        {
+          "value": "enrolment",
+          "label": {
+            "en": "Enrolment",
+            "hi": "नामांकन (नया आधार)",
+            "pa": "ਨਵਾਂ ਆਧਾਰ (ਐਨਰੋਲਮੈਂਟ)"
+          },
+          "box": {
+            "x": 137.4,
+            "y": 718.8,
+            "w": 15.6,
+            "h": 10.44
+          }
+        },
+        {
+          "value": "update",
+          "label": {
+            "en": "Update",
+            "hi": "अपडेट (सुधार)",
+            "pa": "ਅਪਡੇਟ (ਸੁਧਾਰ)"
+          },
+          "box": {
+            "x": 252.12,
+            "y": 718.44,
+            "w": 15.48,
+            "h": 10.44
+          }
+        }
+      ],
+      "askPrompt": {
+        "en": "Are you applying for a new Aadhaar card or updating an existing one?",
+        "hi": "क्या आप नया आधार कार्ड बनवा रहे हैं या पुराने आधार में सुधार करवा रहे हैं?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਨਵਾਂ ਆਧਾਰ ਕਾਰਡ ਬਣਵਾ ਰਹੇ ਹੋ ਜਾਂ ਪੁਰਾਣੇ ਆਧਾਰ ਵਿੱਚ ਸੋਧ ਕਰਵਾ ਰਹੇ ਹੋ?"
+      }
+    },
+    {
+      "id": "resident_status",
+      "label": "Resident Status",
+      "meaning": "Whether the applicant is a Resident Indian or a Non-Resident Indian",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "service_type",
+      "stage": "service",
+      "multi": false,
+      "options": [
+        {
+          "value": "resident",
+          "label": {
+            "en": "Resident Indian",
+            "hi": "निवासी भारतीय",
+            "pa": "ਭਾਰਤੀ ਨਿਵਾਸੀ"
+          },
+          "box": {
+            "x": 137.4,
+            "y": 703.2,
+            "w": 15.6,
+            "h": 10.44
+          }
+        },
+        {
+          "value": "nri",
+          "label": {
+            "en": "Non-Resident Indian (NRI)",
+            "hi": "अनिवासी भारतीय (एनआरआई)",
+            "pa": "ਗੈਰ-ਨਿਵਾਸੀ ਭਾਰਤੀ (NRI)"
+          },
+          "box": {
+            "x": 252.36,
+            "y": 702.96,
+            "w": 15.6,
+            "h": 10.44
+          }
+        }
+      ],
+      "askPrompt": {
+        "en": "Are you a resident of India or a Non-Resident Indian (NRI)?",
+        "hi": "क्या आप भारत के निवासी हैं या अनिवासी भारतीय (NRI) हैं?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਭਾਰਤ ਦੇ ਨਿਵਾਸੀ ਹੋ ਜਾਂ ਐੱਨ.ਆਰ.ਆਈ. (NRI) ਹੋ?"
+      }
+    },
+    {
+      "id": "aadhaar_number",
+      "label": "Applicant Aadhaar Number",
+      "meaning": "12-digit Aadhaar number of the applicant for update",
+      "type": "digits",
+      "source": "scan",
+      "required": true,
+      "page": 0,
+      "section": "service_type",
+      "when": "purpose=update",
+      "mask": "last4",
+      "validate": {
+        "length": 12,
+        "pattern": "^[0-9]{12}$",
+        "checksum": "verhoeff"
+      },
+      "askPrompt": {
+        "en": "Please provide your 12-digit Aadhaar number.",
+        "hi": "कृपया अपना 12 अंकों का आधार नंबर बताएं।",
+        "pa": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ 12 ਅੰਕਾਂ ਦਾ ਆਧਾਰ ਨੰਬਰ ਦੱਸੋ।"
+      },
+      "boxes": [
+        {
+          "x": 215.16,
+          "y": 299.52,
+          "w": 41.16,
+          "h": 10.44,
+          "cells": 4
+        },
+        {
+          "x": 268.92,
+          "y": 299.52,
+          "w": 41.16,
+          "h": 10.44,
+          "cells": 4
+        },
+        {
+          "x": 321.6,
+          "y": 299.16,
+          "w": 41.16,
+          "h": 10.44,
+          "cells": 4
+        }
+      ]
+    },
+    {
+      "id": "update_items",
+      "label": "Information to be Updated",
+      "meaning": "Details that the applicant wishes to update",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "service_type",
+      "stage": "service",
+      "multi": true,
+      "options": [
+        {
+          "value": "biometric",
+          "label": {
+            "en": "Biometric (photo, fingerprints, irises)",
+            "hi": "बायोमेट्रिक (फोटो, फिंगरप्रिंट, आईरिस)",
+            "pa": "ਬਾਇਓਮੈਟ੍ਰਿਕ (ਫੋਟੋ, ਉਂਗਲਾਂ ਦੇ ਨਿਸ਼ਾਨ, ਅੱਖਾਂ)"
+          },
+          "box": {
+            "x": 200.28,
+            "y": 285.6,
+            "w": 15.6,
+            "h": 9.96
+          }
+        },
+        {
+          "value": "name",
+          "label": {
+            "en": "Name",
+            "hi": "नाम",
+            "pa": "ਨਾਮ"
+          },
+          "box": {
+            "x": 395.04,
+            "y": 285.6,
+            "w": 15.6,
+            "h": 10.08
+          }
+        },
+        {
+          "value": "dob",
+          "label": {
+            "en": "Date of Birth",
+            "hi": "जन्म तिथि",
+            "pa": "ਜਨਮ ਮਿਤੀ"
+          },
+          "box": {
+            "x": 447.96,
+            "y": 286.32,
+            "w": 15.6,
+            "h": 10.08
+          }
+        },
+        {
+          "value": "gender",
+          "label": {
+            "en": "Gender",
+            "hi": "लिंग",
+            "pa": "ਲਿੰਗ"
+          },
+          "box": {
+            "x": 81.6,
+            "y": 273.36,
+            "w": 15.6,
+            "h": 10.08
+          }
+        },
+        {
+          "value": "address",
+          "label": {
+            "en": "Address",
+            "hi": "पता",
+            "pa": "ਪਤਾ"
+          },
+          "box": {
+            "x": 138.36,
+            "y": 273,
+            "w": 15.6,
+            "h": 9.96
+          }
+        },
+        {
+          "value": "mobile",
+          "label": {
+            "en": "Mobile",
+            "hi": "मोबाइल नंबर",
+            "pa": "ਮੋਬਾਈਲ ਨੰਬਰ"
+          },
+          "box": {
+            "x": 200.88,
+            "y": 272.4,
+            "w": 15.6,
+            "h": 9.96
+          }
+        },
+        {
+          "value": "email",
+          "label": {
+            "en": "Email",
+            "hi": "ईमेल",
+            "pa": "ਈਮੇਲ"
+          },
+          "box": {
+            "x": 267,
+            "y": 273.72,
+            "w": 15.6,
+            "h": 9.96
+          }
+        },
+        {
+          "value": "poi_poa",
+          "label": {
+            "en": "Update of POI and POA documents",
+            "hi": "पहचान और पते के दस्तावेज अपडेट",
+            "pa": "ਦਸਤਾਵੇਜ਼ (POI ਅਤੇ POA) ਅਪਡੇਟ"
+          },
+          "box": {
+            "x": 324.48,
+            "y": 273,
+            "w": 15.6,
+            "h": 9.96
+          }
+        }
+      ],
+      "when": "purpose=update",
+      "askPrompt": {
+        "en": "Which details do you want to update in your Aadhaar?",
+        "hi": "आप अपने आधार में कौन सी जानकारी अपडेट करवाना चाहते हैं?",
+        "pa": "ਤੁਸੀਂ ਆਪਣੇ ਆਧਾਰ ਵਿੱਚ ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਅਪਡੇਟ ਕਰਵਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+      }
+    },
+    {
+      "id": "basis",
+      "label": "Basis of Enrolment/Update",
+      "meaning": "Whether the application is based on document verification or Head of Family confirmation",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "service_type",
+      "stage": "service",
+      "multi": false,
+      "options": [
+        {
+          "value": "document",
+          "label": {
+            "en": "Document verification",
+            "hi": "दस्तावेज़ सत्यापन",
+            "pa": "ਦਸਤਾਵੇਜ਼ ਤਸਦੀਕ"
+          },
+          "box": {
+            "x": 183.36,
+            "y": 598.44,
+            "w": 14.88,
+            "h": 8.76
+          }
+        },
+        {
+          "value": "hof",
+          "label": {
+            "en": "Confirmation by Head of Family (HoF)",
+            "hi": "परिवार के मुखिया (HoF) द्वारा पुष्टि",
+            "pa": "ਪਰਿਵਾਰ ਦੇ ਮੁਖੀ (HoF) ਦੁਆਰਾ ਪੁਸ਼ਟੀ"
+          },
+          "box": {
+            "x": 309.6,
+            "y": 598.08,
+            "w": 15,
+            "h": 8.64
+          }
+        }
+      ],
+      "askPrompt": {
+        "en": "Are you applying using your own documents or based on confirmation by Head of Family?",
+        "hi": "क्या आप अपने स्वयं के दस्तावेजों से आवेदन कर रहे हैं या परिवार के मुखिया (HoF) के आधार पर?",
+        "pa": "ਕੀ ਤੁਸੀਂ ਆਪਣੇ ਖੁਦ ਦੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਅਰਜ਼ੀ ਦੇ ਰਹੇ ਹੋ ਜਾਂ ਪਰਿਵਾਰ ਦੇ ਮੁਖੀ ਦੇ ਆਧਾਰ 'ਤੇ?"
+      }
+    },
+    {
+      "id": "full_name",
+      "label": "Full Name",
+      "meaning": "Applicant full name as per Proof of Identity document, omitting titles and honorifics",
+      "type": "text",
+      "source": "scan",
+      "required": true,
+      "page": 0,
+      "section": "personal",
+      "when": "purpose=enrolment OR update_items has name",
+      "readAs": "letters",
+      "askPrompt": {
+        "en": "What is your full name as shown on your official identity document?",
+        "hi": "पहचान प्रमाण पत्र के अनुसार आपका पूरा नाम क्या है?",
+        "pa": "ਤੁਹਾਡੇ ਪਛਾਣ ਪੱਤਰ ਮੁਤਾਬਕ ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 110.1,
+          "y": 674.88,
+          "w": 457.98,
+          "h": 11.36
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "label": "Gender",
+      "meaning": "Gender of the applicant",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "personal",
+      "stage": "details",
+      "multi": false,
+      "options": [
+        {
+          "value": "female",
+          "label": {
+            "en": "Female",
+            "hi": "महिला",
+            "pa": "ਔਰਤ"
+          },
+          "box": {
+            "x": 116.64,
+            "y": 651.12,
+            "w": 15.6,
+            "h": 10.08
+          }
+        },
+        {
+          "value": "male",
+          "label": {
+            "en": "Male",
+            "hi": "पुरुष",
+            "pa": "ਪੁਰਸ਼"
+          },
+          "box": {
+            "x": 65.76,
+            "y": 638.76,
+            "w": 15.6,
+            "h": 10.08
+          }
+        },
+        {
+          "value": "transgender",
+          "label": {
+            "en": "Third gender / Transgender",
+            "hi": "तृतीय लिंग / ट्रांसजेंडर",
+            "pa": "ਤੀਜਾ ਲਿੰਗ / ਟਰਾਂਸਜੈਂਡਰ"
+          },
+          "box": {
+            "x": 66.48,
+            "y": 625.2,
+            "w": 15.72,
+            "h": 9.96
+          }
+        }
+      ],
+      "when": "purpose=enrolment OR update_items has gender",
+      "askPrompt": {
+        "en": "What is your gender?",
+        "hi": "आपका लिंग क्या है?",
+        "pa": "ਤੁਹਾਡਾ ਲਿੰਗ ਕੀ ਹੈ?"
+      }
+    },
+    {
+      "id": "dob",
+      "label": "Date of Birth",
+      "meaning": "Date of birth of the applicant in DDMMYYYY format",
+      "type": "date",
+      "source": "scan",
+      "required": false,
+      "page": 0,
+      "section": "personal",
+      "when": "purpose=enrolment OR update_items has dob",
+      "validate": {
+        "length": 8
+      },
+      "askPrompt": {
+        "en": "What is your date of birth?",
+        "hi": "आपकी जन्म तिथि क्या है?",
+        "pa": "ਤੁਹਾਡੀ ਜਨਮ ਮਿਤੀ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 275.4,
+          "y": 651.48,
+          "w": 82.44,
+          "h": 10.44,
+          "cells": 8
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "label": "Age",
+      "meaning": "Age in years, only if the date of birth is not known (staff fills it)",
+      "type": "digits",
+      "source": "paper",
+      "required": false,
+      "page": 0,
+      "section": "personal",
+      "when": "purpose=enrolment OR update_items has dob",
+      "validate": {
+        "pattern": "^[0-9]{1,3}$"
+      },
+      "askPrompt": {
+        "en": "If you do not know your exact date of birth, what is your age in years?",
+        "hi": "यदि आपको अपनी सही जन्म तिथि नहीं पता, तो आपकी उम्र कितने वर्ष है?",
+        "pa": "ਜੇਕਰ ਤੁਹਾਨੂੰ ਆਪਣੀ ਪੂਰੀ ਜਨਮ ਮਿਤੀ ਨਹੀਂ ਪਤਾ, ਤਾਂ ਤੁਹਾਡੀ ਉਮਰ ਕਿੰਨੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 468.12,
+          "y": 651.72,
+          "w": 31.08,
+          "h": 10.32,
+          "cells": 3
+        }
+      ]
+    },
+    {
+      "id": "dob_type",
+      "label": "Date of Birth / Age Status",
+      "meaning": "Whether the date of birth is verified with document proof, declared, or approximate",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "personal",
+      "stage": "details",
+      "multi": false,
+      "options": [
+        {
+          "value": "verified",
+          "label": {
+            "en": "Verified",
+            "hi": "सत्यापित (प्रमाण सहित)",
+            "pa": "ਤਸਦੀਕਸ਼ੁਦਾ (ਸਬੂਤ ਸਮੇਤ)"
+          },
+          "box": {
+            "x": 200.76,
+            "y": 639.6,
+            "w": 15,
+            "h": 8.64
+          }
+        },
+        {
+          "value": "declared",
+          "label": {
+            "en": "Declared",
+            "hi": "घोषित",
+            "pa": "ਘੋਸ਼ਿਤ"
+          },
+          "box": {
+            "x": 282.72,
+            "y": 639.48,
+            "w": 15,
+            "h": 8.64
+          }
+        },
+        {
+          "value": "approximate",
+          "label": {
+            "en": "Approximate (only for age)",
+            "hi": "अनुमानित (केवल उम्र के लिए)",
+            "pa": "ਅੰਦਾਜ਼ਨ (ਸਿਰਫ਼ ਉਮਰ ਲਈ)"
+          },
+          "box": {
+            "x": 363.36,
+            "y": 639.48,
+            "w": 15,
+            "h": 8.64
+          }
+        }
+      ],
+      "when": "purpose=enrolment OR update_items has dob",
+      "askPrompt": {
+        "en": "Is your date of birth verified with a document, declared, or approximate?",
+        "hi": "क्या आपके पास जन्म तिथि का प्रमाण पत्र है (सत्यापित), या यह केवल घोषित/अनुमानित है?",
+        "pa": "ਕੀ ਤੁਹਾਡੀ ਜਨਮ ਮਿਤੀ ਦਸਤਾਵੇਜ਼ ਨਾਲ ਤਸਦੀਕਸ਼ੁਦਾ ਹੈ, ਜਾਂ ਘੋਸ਼ਿਤ/ਅੰਦਾਜ਼ਨ ਹੈ?"
+      }
+    },
+    {
+      "id": "email",
+      "label": "Email Address",
+      "meaning": "Applicant email address (mandatory for NRIs)",
+      "type": "email",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "personal",
+      "when": "resident_status=nri OR purpose=enrolment OR update_items has email",
+      "askPrompt": {
+        "en": "What is your email address?",
+        "hi": "आपका ईमेल पता क्या है?",
+        "pa": "ਤੁਹਾਡਾ ਈਮੇਲ ਪਤਾ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 111.16,
+          "y": 609.64,
+          "w": 245.72,
+          "h": 12.16
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile Number",
+      "meaning": "10-digit Indian mobile number of the applicant",
+      "type": "digits",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "personal",
+      "when": "purpose=enrolment OR update_items has mobile",
+      "validate": {
+        "length": 10,
+        "pattern": "^[6-9][0-9]{9}$"
+      },
+      "askPrompt": {
+        "en": "What is your 10-digit mobile number?",
+        "hi": "आपका 10 अंकों का मोबाइल नंबर क्या है?",
+        "pa": "ਤੁਹਾਡਾ 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 466.2,
+          "y": 610.2,
+          "w": 103.2,
+          "h": 10.44,
+          "cells": 10
+        }
+      ]
+    },
+    {
+      "id": "house_no",
+      "label": "House / Flat / Building Number",
+      "meaning": "House number, flat number, or building name",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "address",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is your house, flat, or building number?",
+        "hi": "आपके मकान, फ्लैट या बिल्डिंग का नंबर क्या है?",
+        "pa": "ਤੁਹਾਡੇ ਘਰ, ਫਲੈਟ ਜਾਂ ਇਮਾਰਤ ਦਾ ਨੰਬਰ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 191.85,
+          "y": 543.76,
+          "w": 94.11,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "label": "Street / Road / Lane",
+      "meaning": "Street name, road, or lane of the residence",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "address",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is your street, road, or lane name?",
+        "hi": "आपकी गली, सड़क या मार्ग का क्या नाम है?",
+        "pa": "ਤੁਹਾਡੀ ਗਲੀ ਜਾਂ ਸੜਕ ਦਾ ਨਾਮ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 320.32,
+          "y": 543.76,
+          "w": 247.76,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "landmark",
+      "label": "Landmark",
+      "meaning": "A nearby well-known landmark",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "address",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "Is there any nearby landmark close to your house?",
+        "hi": "आपके घर के पास कोई प्रसिद्ध पहचान चिन्ह (लैंडमार्क) क्या है?",
+        "pa": "ਤੁਹਾਡੇ ਘਰ ਦੇ ਨੇੜੇ ਕੋਈ ਮਸ਼ਹੂਰ ਨਿਸ਼ਾਨੀ (ਲੈਂਡਮਾਰਕ) ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 111.45,
+          "y": 529.96,
+          "w": 124.95,
+          "h": 11.8
+        }
+      ]
+    },
+    {
+      "id": "area_locality",
+      "label": "Area / Locality / Sector",
+      "meaning": "Area, locality, sector, or mohalla",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "address",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is your area, locality, or sector?",
+        "hi": "आपका क्षेत्र, मोहल्ला या सेक्टर कौन सा है?",
+        "pa": "ਤੁਹਾਡਾ ਇਲਾਕਾ, ਮੁਹੱਲਾ ਜਾਂ ਸੈਕਟਰ ਕਿਹੜਾ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 380.98,
+          "y": 529.96,
+          "w": 187.1,
+          "h": 11.8
+        }
+      ]
+    },
+    {
+      "id": "village_town_city",
+      "label": "Village / Town / City",
+      "meaning": "Name of village, town, or city",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "address",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is the name of your village, town, or city?",
+        "hi": "आपके गांव, कस्बे या शहर का क्या नाम है?",
+        "pa": "ਤੁਹਾਡੇ ਪਿੰਡ, ਕਸਬੇ ਜਾਂ ਸ਼ਹਿਰ ਦਾ ਨਾਮ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 145.66,
+          "y": 516.28,
+          "w": 90.74,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "pin_code",
+      "label": "PIN Code",
+      "meaning": "6-digit postal PIN code",
+      "type": "digits",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "address",
+      "when": "purpose=enrolment OR update_items has address",
+      "validate": {
+        "length": 6,
+        "pattern": "^[1-9][0-9]{5}$"
+      },
+      "askPrompt": {
+        "en": "What is your 6-digit postal PIN code?",
+        "hi": "आपका 6 अंकों का पिन कोड क्या है?",
+        "pa": "ਤੁਹਾਡਾ 6 ਅੰਕਾਂ ਦਾ ਪਿੰਨ ਕੋਡ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 503.88,
+          "y": 517.32,
+          "w": 61.8,
+          "h": 10.44,
+          "cells": 6
+        }
+      ]
+    },
+    {
+      "id": "post_office",
+      "label": "Post Office",
+      "meaning": "Name of the post office serving the address",
+      "type": "text",
+      "source": "auto",
+      "required": true,
+      "page": 0,
+      "section": "address",
+      "auto": "pin",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is the name of your Post Office?",
+        "hi": "आपके डाकघर (पोस्ट ऑफिस) का क्या नाम है?",
+        "pa": "ਤੁਹਾਡੇ ਡਾਕਖਾਨੇ (ਪੋਸਟ ਆਫਿਸ) ਦਾ ਕੀ ਨਾਮ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 335.39,
+          "y": 516.28,
+          "w": 71.05,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "sub_district",
+      "label": "Sub-district / Tehsil",
+      "meaning": "Sub-district, tehsil, or taluk",
+      "type": "text",
+      "source": "auto",
+      "required": false,
+      "page": 0,
+      "section": "address",
+      "auto": "pin",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is your sub-district or tehsil?",
+        "hi": "आपकी तहसील या उप-जिला कौन सा है?",
+        "pa": "ਤੁਹਾਡੀ ਤਹਿਸੀਲ ਜਾਂ ਸਬ-ਡਵੀਜ਼ਨ ਕਿਹੜੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 116.95,
+          "y": 502.6,
+          "w": 119.45,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "district",
+      "label": "District",
+      "meaning": "District of residence",
+      "type": "text",
+      "source": "auto",
+      "required": true,
+      "page": 0,
+      "section": "address",
+      "auto": "pin",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is your district?",
+        "hi": "आपका जिला कौन सा है?",
+        "pa": "ਤੁਹਾਡਾ ਜ਼ਿਲ੍ਹਾ ਕਿਹੜਾ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 277.36,
+          "y": 502.6,
+          "w": 129.08,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "meaning": "State or Union Territory",
+      "type": "text",
+      "source": "auto",
+      "required": true,
+      "page": 0,
+      "section": "address",
+      "auto": "pin",
+      "when": "purpose=enrolment OR update_items has address",
+      "askPrompt": {
+        "en": "What is your state?",
+        "hi": "आपका राज्य कौन सा है?",
+        "pa": "ਤੁਹਾਡਾ ਸੂਬਾ (ਰਾਜ) ਕਿਹੜਾ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 437.57,
+          "y": 502.6,
+          "w": 130.51,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "doc_poi",
+      "label": "Proof of Identity (POI) Document",
+      "meaning": "Type of document submitted as Proof of Identity",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "documents",
+      "when": "basis=document AND purpose=enrolment OR basis=document AND update_items has name OR basis=document AND update_items has poi_poa",
+      "askPrompt": {
+        "en": "Which document are you presenting as Proof of Identity (for example, PAN card, Voter ID, Passport)?",
+        "hi": "पहचान प्रमाण (POI) के रूप में आप कौन सा दस्तावेज दे रहे हैं (जैसे पैन कार्ड, वोटर आईडी, पासपोर्ट)?",
+        "pa": "ਪਛਾਣ ਦੇ ਸਬੂਤ (POI) ਵਜੋਂ ਤੁਸੀਂ ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਦੇ ਰਹੇ ਹੋ (ਜਿਵੇਂ ਪੈਨ ਕਾਰਡ, ਵੋਟਰ ਕਾਰਡ, ਪਾਸਪੋਰਟ)?"
+      },
+      "boxes": [
+        {
+          "x": 347.71,
+          "y": 488.8,
+          "w": 220.37,
+          "h": 11.8
+        }
+      ]
+    },
+    {
+      "id": "doc_poa",
+      "label": "Proof of Address (POA) Document",
+      "meaning": "Type of document submitted as Proof of Address",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "documents",
+      "when": "basis=document AND purpose=enrolment OR basis=document AND update_items has address OR basis=document AND update_items has poi_poa",
+      "askPrompt": {
+        "en": "Which document are you presenting as Proof of Address (for example, Electricity Bill, Ration Card, Bank Passbook)?",
+        "hi": "पते के प्रमाण (POA) के रूप में आप कौन सा दस्तावेज दे रहे हैं (जैसे बिजली बिल, राशन कार्ड, बैंक पासबुक)?",
+        "pa": "ਪਤੇ ਦੇ ਸਬੂਤ (POA) ਵਜੋਂ ਤੁਸੀਂ ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਦੇ ਰਹੇ ਹੋ (ਜਿਵੇਂ ਬਿਜਲੀ ਬਿੱਲ, ਰਾਸ਼ਨ ਕਾਰਡ, ਬੈਂਕ ਪਾਸਬੁੱਕ)?"
+      },
+      "boxes": [
+        {
+          "x": 355.86,
+          "y": 475.12,
+          "w": 212.22,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "doc_pdb",
+      "label": "Proof of Date of Birth (PDB) Document",
+      "meaning": "Type of document submitted as Proof of Date of Birth (optional)",
+      "type": "text",
+      "source": "ask",
+      "required": false,
+      "page": 0,
+      "section": "documents",
+      "when": "basis=document AND purpose=enrolment OR basis=document AND update_items has dob",
+      "askPrompt": {
+        "en": "Which document are you presenting as Proof of Date of Birth (for example, Birth Certificate, Marksheet)?",
+        "hi": "जन्म तिथि के प्रमाण (PDB) के रूप में आप कौन सा दस्तावेज दे रहे हैं (जैसे जन्म प्रमाण पत्र, मार्कशीट)?",
+        "pa": "ਜਨਮ ਮਿਤੀ ਦੇ ਸਬੂਤ ਵਜੋਂ ਤੁਸੀਂ ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਦੇ ਰਹੇ ਹੋ (ਜਿਵੇਂ ਜਨਮ ਸਰਟੀਫਿਕੇਟ, ਮਾਰਕਸ਼ੀਟ)?"
+      },
+      "boxes": [
+        {
+          "x": 412.79,
+          "y": 461.44,
+          "w": 155.29,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "hof_name",
+      "label": "Head of Family Name",
+      "meaning": "Full name of the Head of Family as in their Aadhaar",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "head_of_family",
+      "when": "basis=hof",
+      "readAs": "letters",
+      "askPrompt": {
+        "en": "What is the full name of the Head of Family?",
+        "hi": "परिवार के मुखिया (HoF) का पूरा नाम क्या है?",
+        "pa": "ਪਰਿਵਾਰ ਦੇ ਮੁਖੀ (HoF) ਦਾ ਪੂਰਾ ਨਾਮ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 194.5,
+          "y": 433.96,
+          "w": 141.14,
+          "h": 11.68
+        }
+      ]
+    },
+    {
+      "id": "hof_aadhaar",
+      "label": "Head of Family Aadhaar Number",
+      "meaning": "12-digit Aadhaar number of the Head of Family",
+      "type": "digits",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "head_of_family",
+      "when": "basis=hof",
+      "mask": "last4",
+      "validate": {
+        "length": 12,
+        "pattern": "^[0-9]{12}$",
+        "checksum": "verhoeff"
+      },
+      "askPrompt": {
+        "en": "What is the 12-digit Aadhaar number of the Head of Family?",
+        "hi": "परिवार के मुखिया का 12 अंकों का आधार नंबर क्या है?",
+        "pa": "ਪਰਿਵਾਰ ਦੇ ਮੁਖੀ ਦਾ 12 ਅੰਕਾਂ ਦਾ ਆਧਾਰ ਨੰਬਰ ਕੀ ਹੈ?"
+      },
+      "boxes": [
+        {
+          "x": 420.48,
+          "y": 435,
+          "w": 41.16,
+          "h": 10.32,
+          "cells": 4
+        },
+        {
+          "x": 474.24,
+          "y": 435,
+          "w": 41.16,
+          "h": 10.32,
+          "cells": 4
+        },
+        {
+          "x": 526.92,
+          "y": 434.64,
+          "w": 41.16,
+          "h": 10.32,
+          "cells": 4
+        }
+      ]
+    },
+    {
+      "id": "hof_relationship",
+      "label": "Relationship with Head of Family",
+      "meaning": "Relationship of Head of Family with the applicant",
+      "type": "choice",
+      "source": "choice",
+      "required": true,
+      "page": 0,
+      "section": "head_of_family",
+      "stage": "details",
+      "multi": false,
+      "options": [
+        {
+          "value": "mother",
+          "label": {
+            "en": "Mother",
+            "hi": "माता",
+            "pa": "ਮਾਤਾ"
+          },
+          "box": {
+            "x": 201.48,
+            "y": 422.64,
+            "w": 14.88,
+            "h": 8.76
+          }
+        },
+        {
+          "value": "father",
+          "label": {
+            "en": "Father",
+            "hi": "पिता",
+            "pa": "ਪਿਤਾ"
+          },
+          "box": {
+            "x": 255.48,
+            "y": 422.64,
+            "w": 14.88,
+            "h": 8.64
+          }
+        },
+        {
+          "value": "legal_guardian",
+          "label": {
+            "en": "Legal guardian",
+            "hi": "कानूनी अभिभावक",
+            "pa": "ਕਾਨੂੰਨੀ ਸਰਪ੍ਰਸਤ"
+          },
+          "box": {
+            "x": 311.76,
+            "y": 422.64,
+            "w": 14.88,
+            "h": 8.64
+          }
+        },
+        {
+          "value": "spouse",
+          "label": {
+            "en": "Spouse",
+            "hi": "पति / पत्नी",
+            "pa": "ਪਤੀ / ਪਤਨੀ"
+          },
+          "box": {
+            "x": 255.6,
+            "y": 408.6,
+            "w": 15,
+            "h": 8.64
+          }
+        },
+        {
+          "value": "child_ward",
+          "label": {
+            "en": "Child/Ward",
+            "hi": "बच्चा / वार्ड",
+            "pa": "ਬੱਚਾ / ਵਾਰਡ"
+          },
+          "box": {
+            "x": 312,
+            "y": 409.32,
+            "w": 15,
+            "h": 8.64
+          }
+        },
+        {
+          "value": "sibling",
+          "label": {
+            "en": "Sibling",
+            "hi": "भाई / बहन",
+            "pa": "ਭੈਣ / ਭਰਾ"
+          },
+          "box": {
+            "x": 384.72,
+            "y": 409.32,
+            "w": 15,
+            "h": 8.64
+          }
+        }
+      ],
+      "when": "basis=hof",
+      "askPrompt": {
+        "en": "What is the relationship of the Head of Family with you?",
+        "hi": "परिवार के मुखिया का आपके साथ क्या संबंध है?",
+        "pa": "ਪਰਿਵਾਰ ਦੇ ਮੁਖੀ ਦਾ ਤੁਹਾਡੇ ਨਾਲ ਕੀ ਰਿਸ਼ਤਾ ਹੈ?"
+      }
+    },
+    {
+      "id": "doc_por",
+      "label": "Proof of Relationship (POR) Document",
+      "meaning": "Type of document submitted as Proof of Relationship with HoF",
+      "type": "text",
+      "source": "ask",
+      "required": true,
+      "page": 0,
+      "section": "head_of_family",
+      "when": "basis=hof",
+      "askPrompt": {
+        "en": "Which document are you presenting as Proof of Relationship (for example, Ration Card, Birth Certificate, Marriage Certificate)?",
+        "hi": "रिश्ते के प्रमाण (POR) के रूप में आप कौन सा दस्तावेज दे रहे हैं (जैसे राशन कार्ड, जन्म प्रमाण पत्र, विवाह प्रमाण पत्र)?",
+        "pa": "ਰਿਸ਼ਤੇ ਦੇ ਸਬੂਤ ਵਜੋਂ ਤੁਸੀਂ ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਦੇ ਰਹੇ ਹੋ (ਜਿਵੇਂ ਰਾਸ਼ਨ ਕਾਰਡ, ਜਨਮ ਸਰਟੀਫਿਕੇਟ, ਵਿਆਹ ਸਰਟੀਫਿਕੇਟ)?"
+      },
+      "boxes": [
+        {
+          "x": 330.57,
+          "y": 393.6,
+          "w": 237.51,
+          "h": 11.36
+        }
+      ]
+    },
+    {
+      "id": "hof_signature",
+      "label": "Signature of Head of Family",
+      "meaning": "Signature or thumb impression of the Head of Family confirming identity and address",
+      "type": "signature",
+      "source": "paper",
+      "required": true,
+      "page": 0,
+      "section": "head_of_family",
+      "when": "basis=hof",
+      "boxes": [
+        {
+          "x": 317.45,
+          "y": 334.32,
+          "w": 250.63,
+          "h": 19.16
+        }
+      ]
+    },
+    {
+      "id": "applicant_signature",
+      "label": "Signature / Thumb Impression of Applicant",
+      "meaning": "Physical signature or thumb impression of the applicant",
+      "type": "signature",
+      "source": "paper",
+      "required": true,
+      "page": 0,
+      "section": "verification",
+      "boxes": [
+        {
+          "x": 469.45,
+          "y": 89.88,
+          "w": 98.63,
+          "h": 11.36
+        }
+      ]
+    },
+    {
+      "id": "verifier_signature",
+      "label": "Signature of Verifier",
+      "meaning": "Physical signature of the verifier at the enrolment centre",
+      "type": "signature",
+      "source": "paper",
+      "required": false,
+      "page": 0,
+      "section": "verification",
+      "boxes": [
+        {
+          "x": 135.23,
+          "y": 89.88,
+          "w": 150.73,
+          "h": 11.36
+        }
+      ]
+    },
+    {
+      "id": "verifier_name",
+      "label": "Name of Verifier",
+      "meaning": "Official name of the verifier",
+      "type": "text",
+      "source": "paper",
+      "required": false,
+      "page": 0,
+      "section": "verification",
+      "boxes": [
+        {
+          "x": 120.68,
+          "y": 61.72,
+          "w": 165.28,
+          "h": 16
+        }
+      ]
+    },
+    {
+      "id": "verifier_date_time",
+      "label": "Verification Date and Time",
+      "meaning": "Date and time of verification recorded by verifier",
+      "type": "text",
+      "source": "paper",
+      "required": false,
+      "page": 0,
+      "section": "verification",
+      "boxes": [
+        {
+          "x": 352.52,
+          "y": 61.72,
+          "w": 215.56,
+          "h": 16
+        }
+      ]
+    }
+  ],
+  "paperSteps": [
+    {
+      "id": "step_sign",
+      "title": {
+        "en": "Sign or put thumb impression",
+        "hi": "हस्ताक्षर या अंगूठे का निशान लगाएं",
+        "pa": "ਦਸਤਖਤ ਜਾਂ ਅੰਗੂਠੇ ਦਾ ਨਿਸ਼ਾਨ ਲਗਾਓ"
+      },
+      "detail": "Sign or place your thumb impression in the applicant signature box at the bottom of page 1. If applying through Head of Family, the HoF must also sign in section 6.",
+      "highlight": true
+    },
+    {
+      "id": "step_bring_docs",
+      "title": {
+        "en": "Bring original supporting documents",
+        "hi": "मूल दस्तावेज साथ लाएं",
+        "pa": "ਅਸਲ ਦਸਤਾਵੇਜ਼ ਨਾਲ ਲਿਆਓ"
+      },
+      "detail": "Carry your original POI, POA, and PDB (or POR) documents. Originals will be scanned and returned immediately at the enrolment centre.",
+      "highlight": true
+    },
+    {
+      "id": "step_submit_biometrics",
+      "title": {
+        "en": "Visit Aadhaar centre for biometrics",
+        "hi": "बायोमेट्रिक के लिए आधार केंद्र जाएं",
+        "pa": "ਬਾਇਓਮੈਟ੍ਰਿਕ ਲਈ ਆਧਾਰ ਕੇਂਦਰ ਜਾਓ"
+      },
+      "detail": "Submit the printed form to the enrolment operator, provide your biometrics (photograph, 10 fingerprints, and both irises), and collect your acknowledgement slip."
+    },
+    {
+      "id": "step_fee",
+      "title": {
+        "en": "Pay applicable service fee",
+        "hi": "लागू शुल्क का भुगतान करें",
+        "pa": "ਲਾਗੂ ਫੀਸ ਅਦਾ ਕਰੋ"
+      },
+      "detail": "New enrolment is free. Demographic update costs ₹75, and biometric update costs ₹125 (free for children aged 7-15 till 30.09.2026)."
+    }
+  ]
+}

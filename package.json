@@ -1,0 +1,22 @@
+{
+  "name": "formsaathi",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "apps/kiosk",
+    "apps/admin"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev -w server",
+    "dev:kiosk": "npm run dev -w apps/kiosk",
+    "dev:admin": "npm run dev -w apps/admin",
+    "build": "npm run build -w apps/kiosk -w apps/admin",
+    "typecheck": "npm run typecheck --workspaces",
+    "start": "npm start -w server"
+  }
+}
