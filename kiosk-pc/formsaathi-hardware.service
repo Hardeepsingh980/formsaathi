@@ -4,7 +4,7 @@ After=network-online.target
 
 [Service]
 ExecStart=/usr/bin/python3 %h/formsaathi-kiosk/hardware-helper.py
-Environment=FORMSAATHI_PRINTER=Canon_G3010_series_2
+Environment=FORMSAATHI_PRINTER=FormSaathi_Canon
 Restart=always
 RestartSec=3
 

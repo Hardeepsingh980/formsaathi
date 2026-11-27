@@ -153,7 +153,9 @@ Tested on Lubuntu 24.04 with a Canon G3010 (WSD scanner, IPP printer) on the sam
    cp formsaathi-kiosk.desktop ~/.config/autostart/
    pkill -x chrome; python3 grant-media.py   # allow mic, camera and the helper without prompts
    ```
-3. Set the printer queue in `formsaathi-hardware.service` (`FORMSAATHI_PRINTER`, see `lpstat -p`). Turn on auto-login for the kiosk user.
+3. Give the printer a direct queue (Ubuntu's auto-created `implicitclass` queues can stall with "No suitable destination host"):
+   `lpadmin -p FormSaathi_Canon -E -v ipp://<printer>.local:631/ipp/print -m everywhere` (find the name with `avahi-browse -tr _ipp._tcp`).
+   `FORMSAATHI_PRINTER` in `formsaathi-hardware.service` names it. Turn on auto-login for the kiosk user.
 
 Chrome opens `/?hardware=real` full-screen at login. `?hardware=real|sim` overrides the admin setting for that screen only,
 so the public demo link stays simulated. The visitor places the card and taps **Scan now** (a flatbed can't sense the card).
